@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 256" shape-rendering="crispEdges">
+<title>A mounted knight approaching a bridge and a treasure chest on the far bank</title>
+<style>
+  .cape, .glint { opacity:0 }
+  .first { opacity:1 }
+</style>
+<style id="animation">
+  @keyframes pose { 0% { opacity:1 } 20%,100% { opacity:0 } }
+  @keyframes shine {
+    0%,100% { opacity:0; transform:scale(.3) }
+    4% { opacity:.7; transform:scale(.65) }
+    8% { opacity:1; transform:scale(1) }
+    12% { opacity:.65; transform:scale(.6) }
+    16% { opacity:0; transform:scale(.3) }
+  }
+    .cape { animation:pose 1.25s steps(1,end) infinite }
+    .second { animation-delay:-1s }
+    .third { animation-delay:-.75s }
+    .fourth { animation-delay:-.5s }
+    .fifth { animation-delay:-.25s }
+    .glint { animation:shine 6.25s steps(1,end) infinite }
+    .glint.echo { animation-delay:.5s }
+</style>
+<g transform="translate(336 169)">
+  <!-- Ground and distant legs -->
+  <path fill="#568640" d="M7 68h9v-2h10v-1h23v1h6v1h7v2h-9v1H24v-1H7Z"/>
+  <path fill="#365849" d="M11 68h16v-1h16v1h12v1H11Z"/>
+  <path fill="#202238" d="M21 45h10v6h-2v4h2v4h2v3h3v4h-7v-4h-2v-3h-3v-4h-2Z M41 46h9v8h-2v6h-2v5h3v3h-8v-6h1v-6h-1Z"/>
+  <path fill="#8787a2" d="M24 50h4v6h2v4h2v2h-3v-3h-3v-3h-2ZM44 53h4v3h-2v4h-1v4h-2v-5h1Z"/>
+  <!-- Tail and mane -->
+  <path fill="#282137" d="M20 35h-6v1H9v2H6v3H4v6H2v4H0v3h5v-1h3v-2h2v3H8v2H5v1h6v-2h3v-5h1v-7h6ZM41 34v-4h2v-4h3v-2h3v-2h5v-1h4v2h-2v3h-4v8h-3v6Z"/>
+  <path fill="#665071" d="M16 37h-6v2H7v3H6v5H5v3H3v2h3v-2h2v-4h1v-4h2v-2h5ZM47 30v-4h3v-2h4v2h-2v2h-2v2Z"/>
+  <!-- Silver-grey charger -->
+  <path fill="#1e2238" d="M16 37h3v-2h6v-1h17v-2h3v-3h2v-2h3v-2h5v-7h2v2h2v4h2v-3h2v7h2v4h2v3h2v3h2v5h-2v2h-5v-2h-3v-2h-3v-2h-2v9h-2v2h4v1h3v2h2v6h-2v3h-2v3h-6v-4h3v-2h2v-4h-7v-2h-4v-2h-8v2h-9v-1h-6v3h-3v3h-3v6h3v2h2v3h-9v-2h-1V56h2v-4h-1V41h2Z"/>
+  <path fill="#adb3c8" d="M16 41h2v-3h3v-1h8v-1h15v-2h2v-3h3v-3h3v-2h5v-4h1v4h3v3h2v3h2v4h2v2h2v4h-4v-2h-4v-2h-4v-2h-2v4h-1v7h-2v4h5v2h4v5h-2v-4h-7v-2h-5v-2h-9v1h-8v-1h-8v4h-3v3h-2v7h-2v-8h2v-6h-1Z"/>
+  <path fill="#fff5da" d="M17 41h2v-2h3v-2h6v7h-5v2h-3v5h-2v-6h-1ZM41 38h3v-3h3v-4h3v-2h3v-2h7v3h2v3h2v4h2v2h-4v-2h-3v-2h-4v-3h-1v6h-2v6h-2v4h-3v-3h-4v-2h-2ZM16 58h1v5h-1ZM51 51h5v2h-5Z"/>
+  <path fill="#6a708d" d="M21 46h3v3h-3ZM38 45h6v2h3v3H37ZM49 48h3v2h-3ZM56 33h3v2h-3ZM66 40h3v2h-3Z"/>
+  <path fill="#232036" d="M58 30h3v2h-3ZM67 39h2v2h-2ZM53 27h2v5h2v3h3v1h4v-2h2v3h-2v2h-2v-2h-4v-1h-3v-2h-2ZM60 38v2h-3v1h-8v-2h-4v-2h4v1h3v1h4v-1Z"/>
+  <path fill="#ac542d" d="M45 32h2v4h1v4h2v3h4v2h-5v-2h-2v-3h-1v-4h-1Z"/>
+  <path fill="#ffb628" d="M54 31h2v3h-2ZM63 36h2v2h-2ZM49 42h3v3h-3Z"/>
+  <!-- Saddle cloth and stirrup -->
+  <path fill="#342033" d="M23 35h18v6h-2v6h-4v2h-4v2h-4v-2h-3v-2h-2v-7h1Z"/>
+  <path fill="#f3a528" d="M24 37h14v9h-5v2h-3v1h-2v-2h-3v-2h-1Z"/>
+  <path fill="#213574" d="M25 37h12v7h-5v2h-4v-2h-3Z"/>
+  <path fill="#2c6bb6" d="M26 38h6v4h-6Z"/>
+  <path fill="#292034" d="M32 30h8v2h3v3h-1v4h-2v4h3v4h-8v-6h1v-5h-5Z"/>
+  <path fill="#879aba" d="M34 32h6v2h1v2h-2v5h-2v-6h-3Z"/>
+  <path fill="#fef9dd" d="M35 32h5v2h-5ZM38 36h2v2h-2Z"/>
+  <path fill="#dfa447" d="M35 45h7v1h-7Z"/>
+  <!-- Each pose keeps the clasp fixed while the fold travels toward the hem. -->
+  <g class="cape first">
+  <!-- Windblown mantle -->
+  <path fill="#662237" d="M34 17h-7v2h-4v2h-5v1h-6v-1H7v-2H2v2h3v3h3v4H5v2H2v2h9v1h6v-1h4v-2h4v-2h5v-3h5Z"/>
+  <path fill="#c42033" d="M30 19h-4v2h-4v2h-4v1h-7v-1H7v2h3v3H8v2H6v1h9v-1h5v-2h5v-2h5Z"/>
+  <path fill="#ff5432" d="M29 19h-3v2h-4v2h-5v1h-6v2h8v-1h4v-1h4v-2h2ZM13 29h5v1h-5Z"/>
+  </g>
+  <g class="cape second">
+    <path fill="#662237" d="M34 17H26v1h-5v1h-4v2h-4v1H7v-1H2v2h3v2h3v3H6v2H3v2h8v-1h5v-2h4v-1h6v-1h5v-3h3Z"/>
+    <path fill="#c42033" d="M30 19h-8v2h-4v1h-4v1H7v2h3v3H8v2h6v-1h4v-2h6v-1h6Z"/>
+    <path fill="#ff5432" d="M29 19h-7v1h-4v2h-4v1h-4v2h5v-1h4v-2h5v-1h5ZM10 28h5v1h-5Z"/>
+  </g>
+  <g class="cape third">
+    <path fill="#662237" d="M34 17h-8v1h-9v-1h-5v2H8v2H5v2H1v2h6v2h2v2H5v1H3v2h6v-1h4v-3h5v-1h5v2h6v-2h5Z"/>
+    <path fill="#c42033" d="M30 19h-9v1h-6v-1h-2v1H9v2H7v2h3v4h2v-2h8v1h9Z"/>
+    <path fill="#ff5432" d="M28 20h-6v-1h-5v-1h-4v2H9v2h6v-1h4v1h9ZM12 25h5v1h-5Z"/>
+  </g>
+  <g class="cape fourth">
+    <path fill="#662237" d="M34 17h-6v2h-6v-1h-5v-2H8v1H4v2H1v2h6v2h3v2H6v2H2v2h8v-1h6v1h4v2h6v-2h5v-3h3Z"/>
+    <path fill="#c42033" d="M30 19h-3v2h-6v-1h-4v-2H9v1H6v1h3v2h3v3H9v2h9v1h4v1h3v-2h5Z"/>
+    <path fill="#ff5432" d="M28 21h-7v-2h-5v-2H9v2h5v2h5v2h8ZM15 25h4v1h-4Z"/>
+  </g>
+  <g class="cape fifth">
+    <path fill="#662237" d="M34 17h-6v2h-4v2h-6v-1h-4v-2H9v-2H2v2h3v2h2v3H4v2H1v2h6v1h6v2h6v1h6v-2h6v-3h3Z"/>
+    <path fill="#c42033" d="M30 19h-2v2h-4v2h-7v-1h-4v-2H8v4H6v2h6v1h4v2h8v-2h6Z"/>
+    <path fill="#ff5432" d="M28 21h-4v1h-7v-1h-4v-2H8v2h3v2h4v1h8v-1h5ZM13 26h6v1h-6Z"/>
+  </g>
+  <!-- Cuirass, gauntlet and visor -->
+  <path fill="#1e2037" d="M30 16h10v2h3v3h1v6h5v-1h3v6h-8v2H31v-4h-4v-9h3Z"/>
+  <path fill="#788aaa" d="M31 19h9v2h2v6h-2v4h-8v-5h-3v-5h2Z"/>
+  <path fill="#d9e8ef" d="M31 20h8v2h3v3h-4v-2h-7ZM39 26h3v2h-3ZM43 28h5v2h-5Z"/>
+  <path fill="#e1a339" d="M36 30h5v2h-5ZM49 27h2v3h-2Z"/>
+  <path fill="#242037" d="M32 8h2V6h6v2h2v3h3v4h-2v4h-9v-2h-2Z"/>
+  <path fill="#829abd" d="M33 10h1V8h6v2h1v2h-4v2h5v3h-7v-2h-2Z"/>
+  <path fill="#fffaf0" d="M35 8h4v2h-4v2h-1v-2h1ZM38 14h5v1h-5Z"/>
+  <path fill="#edac3c" d="M36 11h8v1h-8Z"/>
+  <!-- Plume -->
+  <path fill="#811833" d="M36 7V5h-4v1h-3v2h-4v1h-6V7h3V4h3V2h4V0h7v1h3v2h2v4Z"/>
+  <path fill="#e12c2e" d="M38 6V4h-2V3h-5v1h-4v2h-4V5h2V3h4V1h7v1h2v1h2v3Z"/>
+  <path fill="#ff7843" d="M29 1h7v1h-7ZM25 3h4v1h-4Z"/>
+  <!-- Enamel shield -->
+  <path fill="#291b36" d="M25 22h3v-2h6v2h3v9h-2v3h-2v2h-4v-2h-2v-3h-2Z"/>
+  <path fill="#ffbe39" d="M26 23h3v-2h4v2h3v8h-2v2h-2v2h-2v-2h-2v-2h-2Z"/>
+  <path fill="#1a4794" d="M27 24h3v-1h2v1h3v6h-2v2h-4v-2h-2Z"/>
+  <path fill="#ffef97" d="M30 24h2v2h2v2h-2v3h-2v-3h-2v-2h2Z"/>
+</g>
+<g transform="translate(531 218)">
+  <!-- Ironbound chest with a brass lock -->
+  <path fill="#557540" d="M0 21h5v-2h24v2h5v2H0Z"/>
+  <path fill="#492036" d="M2 5h2V3h3V1h20v2h3v3h2v15H2Z"/>
+  <path fill="#9b4225" d="M4 6h2V4h2V3h18v1h2v3h2v12H4Z"/>
+  <path fill="#e67929" d="M5 6h2V4h18v2h-2v3H5ZM5 13h18v2H5Z"/>
+  <path fill="#5a2430" d="M24 7h5v12h-5ZM4 9h26v4H4ZM5 16h18v1H5Z"/>
+  <path fill="#ffc632" d="M4 6h2V4h2V3h18v2h-2v2h-1v12h-3V6h2V4H10v2H8v13H5V8H4ZM27 6h2v2h1v11h-2V8h-1ZM4 10h26v2H4ZM4 18h25v2H4Z"/>
+  <path fill="#fffa96" d="M7 4h15v1H7ZM5 6h2v3H5ZM20 7h2v2h-2ZM5 10h15v1H5Z"/>
+  <path fill="#412039" d="M10 9h8v7h-8Z"/>
+  <path fill="#fbad1e" d="M11 10h6v5h-6Z"/>
+  <path fill="#4a2132" d="M13 11h2v3h-2Z"/>
+  <g transform="translate(7 2)">
+    <path class="glint" fill="#ffffdf" d="M-1-7h2v4h1v2h4v2H2v2H1v4h-2V3h-1V1h-4v-2h4v-2h1Z"/>
+  </g>
+  <g transform="translate(26 -3)">
+    <path class="glint echo" fill="#fffac2" d="M0-5h1v4h3v2H1v4H0V1h-4v-2h4Z"/>
+  </g>
+</g>
+</svg>

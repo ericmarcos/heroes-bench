@@ -1,0 +1,34 @@
+<p><a href="https://github.com/vcmi/vcmi">VCMI</a> is an open-source engine for <em>Heroes of Might and Magic III</em>, built and maintained by the VCMI team. It lets you play the original game on modern systems and comes with its own computer opponents. <a href="https://github.com/ericmarcos/vcmi-ai">VCMI AI</a> is our unofficial fork of it. The fork adds one thing: you can hand a computer player’s seat to a language model and play a normal game against it.</p>
+<p>We built it because the best way I know to understand how a model plays is to play against it. In a real game I can see whether it spends its gold on troops or on a building that pays off next week, and I can attack its town the next day to find out if that was a good idea. The fork also has a mode for replaying a single battle with different players on each side.</p>
+<p>This post explains how model opponents work in the fork, how to set up a game and what we want to add next. The fork is a separate project from the <a href="./">Heroes-Bench</a> benchmark, and games played in it don’t count toward benchmark scores.</p>
+<h2>Who plays Tan?</h2>
+<p>In the new-game lobby, click the name of a computer player. You can give each color a different opponent. Keep a familiar VCMI opponent in one seat, put a model in another and play against both.</p>
+<figure>
+<img src="blog-assets/vcmi-opponents.png" width="610" height="936" loading="lazy" alt="The Tan player’s opponent picker with Claude Haiku 5.5 and Jev selected as a pair.">
+<figcaption>One seat, two jobs. In the highlighted pairing, Claude Haiku 5.5 plans on the adventure map and Jev chooses moves in battle.</figcaption>
+</figure>
+<p>A chat model can use tools to recruit troops, move heroes and build in town. It can post a short plan in the game chat. A decision model gets a list of options and picks one. The difference matters when a battle starts. A single day’s plan might take one chat request, while a battle can involve a fresh decision every time a unit acts.</p>
+<p>By default, VCMI’s BattleAI handles combat for chat models. Decision models take their own battle turns, with help available when confidence is low. Right-click a player’s name to check who controls battles before you start.</p>
+<h2>A loss worth looking at</h2>
+<p>In one of our <a href="https://github.com/ericmarcos/vcmi-ai/blob/develop/docs/ai/PLAN-ai-opponents.md">early test games</a>, VCMI’s Nullkiller2 defeated Jev on day 33. The game asked Jev for 282 battle moves. How many of those moves did it actually get to play?</p>
+<p>On 123 of those turns the fork handed control to BattleAI because Jev’s confidence was low. That’s a useful safety net if you’re waiting for the computer to finish its turn. It also makes the result hard to interpret. If I change the confidence threshold, I’m effectively changing who plays the game. That’s why we record when another controller takes over.</p>
+<h2>Try a game</h2>
+<ol>
+<li><strong>Build the fork.</strong> Follow the <a href="https://github.com/ericmarcos/vcmi-ai/blob/develop/docs/Readme.md">build and installation guides</a> for your operating system. Build from the fork’s <code>develop</code> branch and supply the game data from your own copy of Heroes III.</li>
+<li><strong>Connect a provider.</strong> For a direct connection, set one of <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>OPENROUTER_API_KEY</code> in your environment. You can also use a LiteLLM proxy. The <a href="https://github.com/ericmarcos/vcmi-ai/blob/develop/AI/.env.example">configuration template</a> lists the settings. Keep keys out of source control.</li>
+<li><strong>Check the model list.</strong> Run the first command below from a terminal where the built client is on your path. Check that your preferred model appears. The second command opens the client with a small game budget.</li>
+</ol>
+<pre><code>vcmiclient --ai-check
+vcmiclient --ai-max-cost-usd 1</code></pre>
+<p>Start a new game, select a small map and open <strong>Advanced Options</strong>. Leave one color for yourself. Click a computer player’s name, select a model, confirm and press <strong>Begin</strong>.</p>
+<p>The example sets a $1 budget shared by all model players. The default is $20. The client estimates the next call’s cost and switches to scripted play when the budget runs out. A final call can put you over the estimate. For a first game, watch the spend indicator and check the chat for handoffs.</p>
+<h2>Replay just the battle</h2>
+<p>To isolate a tactical question, open <strong>Battle Mode</strong> in the lobby. Pick a hero and army for each side, keep one side for yourself and assign a model to the other. Try a small defending army behind walls, then swap sides. How much do the walls help each player? Open <strong>AI Notes</strong> to inspect the model’s choices after the moves take effect.</p>
+<figure>
+<img src="blog-assets/vcmi-battle.png" width="1054" height="718" loading="lazy" alt="Battle Lab result showing casualties after five rounds and controls to repeat, change the seed, swap sides or edit the setup.">
+<figcaption>Battle Lab during an interface test. A simulated provider supplied the replies, so the cost and timing shown here are test data.</figcaption>
+</figure>
+<p>For a longer comparison, save the setup as JSON. The fork’s <a href="https://github.com/ericmarcos/vcmi-ai/blob/develop/AI/python/battle_batch.py">batch runner</a> can play a series of battles without opening a window. Start with the same armies and seed, then vary the seed to see how much the result depends on randomness.</p>
+<h2>What I’d like to try next</h2>
+<p>First, I’d like to make the setup easier. The plan is an in-game settings screen where you can test the connection, preview the available models and set a budget. I’d also like to run more games with both sides swapped and report how often the model played its own moves alongside the win rate.</p>
+<p>The fork gives us a familiar game in which to notice questions like these. <a href="./">Heroes-Bench</a> uses a separate engine so we can vary the rules, factions and maps and test those questions under controlled conditions. The games described here don’t contribute to the benchmark scores.</p>

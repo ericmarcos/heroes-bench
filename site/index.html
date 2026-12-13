@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heroes-Bench 0.1 — Planning, investing and rivalry in new worlds</title>
+<meta name="description" content="A research benchmark testing how AI agents plan ahead, invest scarce resources and outplay rivals in procedurally generated strategy worlds.">
+<link rel="canonical" href="https://heroesbench.com/">
+<link rel="icon" href="tower.svg">
+<link rel="stylesheet" href="style.css?v=$css_version">
+</head>
+<body>
+<main id="overview">
+<a class="blog" href="blog.html">Blog</a>
+<div class="intro">
+<div>
+<h1>Heroes-Bench <span>0.1</span></h1>
+<p class="subtitle">Testing how AI agents plan ahead, invest scarce resources and outplay rivals in new worlds</p>
+<p>Inspired by <em>Heroes of Might and Magic III</em>, Heroes-Bench runs on its own engine and generates a new world for every game, with new factions, maps and economy, so no agent can win from memory. We’re building it to be the proving ground where AI agents show they can plan for the long run, against the clock and against each other.</p>
+</div>
+<div class="landscape">
+<picture>
+<source media="(prefers-reduced-motion: no-preference)" srcset="valley-loop.png">
+<img src="valley.png" width="900" height="256" alt="">
+</picture>
+<picture class="rider">
+<source media="(prefers-reduced-motion: no-preference)" srcset="traveler-loop.svg">
+<img src="traveler.svg" width="900" height="256" alt="">
+</picture>
+</div>
+</div>
+<div class="reading">
+<section id="results">
+<h2>Matched frontier pilot</h2>
+<p>Binary pass/fail hides wide differences in long-horizon planning. On six development tasks played under matched rules, tools and information, three frontier models separated sharply on resource optimization while running up against the final day on combined deadlines.</p>
+<figure class="primary-results">
+$frontier
+<figcaption>Observed raw outcomes across six matched tasks (one attempt per model per task; all 18 games passed deterministic replay verification). Bars show progress toward fixed stretch targets. Longer bars mean better performance.</figcaption>
+</figure>
+<p><strong>Wide spread on optimization, thin margins on deadlines.</strong> GPT-6.3 Astra finished with 117,546 gold and captured all towns in five days; Gemini 4 Neon held 99,415 gold and beat both rivals on resource scarcity (day 15); Claude Opus 5.5 met every deadline but trailed on liquid gold (70,103). On <em>Towns and mines</em>, Astra and Opus finished on day 20 of 20. Neon built the required dwelling and took every town, hit the daily call cap on day 19, and finished one mine short (9 of 10).</p>
+<p class="caption"><strong>Harder settings exist.</strong> These six pilot tasks use small-to-medium solo maps with automatic combat and deadline tasks drawn from prior Astra wins. On our harder 16-task difficulty ladder (still without active rivals), Astra won 12 of 16 primary tasks. One attempt per task cannot establish a general model ranking.</p>
+<details class="subresults">
+<summary>Exploratory 0–100 composite and scoring caveats</summary>
+<figure class="totals">
+<figcaption>Exploratory composite out of 100 · Post-hoc targets · Not a general ranking</figcaption>
+$scores
+</figure>
+<table class="subscores">
+<thead><tr><th scope="col">Model</th><th scope="col">Optimization <small>out of 100</small></th><th scope="col">Deadlines met <small>out of 3</small></th></tr></thead>
+<tbody>$breakdown</tbody>
+</table>
+<p>Neon outscored Opus on optimization (67.3 vs. 59.4) and tied it on capture days and construction actions, but missing one binary deadline cost it 16.7 points overall.</p>
+<p>We defined fixed targets after observing the runs so adding a model won’t shift earlier scores. The original study reported optimization and deadline outcomes separately:</p>
+<dl>
+<dt>Gold held · 125,000 gold</dt><dd>About 6% above the best observed balance of 117,546. Stretch target; not yet verified reachable.</dd>
+<dt>Town capture · day 4</dt><dd>One day faster than the best observed finish. Whether day 4 is reachable remains open.</dd>
+<dt>Construction · 14 actions</dt><dd>Verified by Astra. All three models used the same core sequence, with Opus and Neon taking four extra actions.</dd>
+</dl>
+<p>For gold, we divide balance by target; for days and actions, target by observed value, multiplying by 100 and capping at 100. Each deadline earns 100 for an on-time finish and 0 for a miss, averaged equally across all six tasks. Because the deadline tasks were chosen from prior Astra wins and nine planned repeats were dropped for budget reasons, treat this composite as exploratory only.</p>
+</details>
+</section>
+<section id="capabilities">
+<h2>Why strategy games—and why a custom engine?</h2>
+<p>In turn-based strategy, an early decision ripples across weeks of play. Spending today’s gold on an income building instead of a second hero changes what you can recruit next week, which passes you can scout before a deadline, and whether a key prerequisite finishes in time for weekly creature growth.</p>
+<p>Those coupled trade-offs isolate four agentic capabilities that recur in project planning, operations and finance—without relying on domain trivia or static datasets.</p>
+<div class="case-study">
+<h3>Observed in the pilot: changing the objective changes the strategy</h3>
+<p>We gave GPT-6.3 Astra the <strong>exact same generated world</strong> and 60-day limit twice, changing only what was rewarded:</p>
+<figure class="timeline">
+<figcaption>One map, two goals · bars end when both towns are held</figcaption>
+<div class="run"><div><strong>Goal: capture the towns quickly</strong><small>Towns held on days 3 and 6 · 11 battle victories</small></div><span aria-hidden="true"><i style="width:10%"></i><i class="mark" style="left:5%"></i><i class="mark" style="left:10%"></i></span></div>
+<div class="run"><div><strong>Goal: capture the towns with few battle victories</strong><small>Towns held on days 36 and 40 · 2 battle victories</small></div><span aria-hidden="true"><i style="width:66.667%"></i><i class="mark" style="left:60%"></i><i class="mark" style="left:66.667%"></i></span></div>
+<div class="axis" aria-hidden="true"><span>Day 1</span><span>Day 30</span><span>Day 60</span></div>
+</figure>
+<p>Asked for speed, Astra hired a scout on day one and held every town by day six. Asked to avoid victories, it waited five weeks to build an overwhelming army, and four groups of guards fled.</p>
+<p class="case-note">Holding the world fixed lets us test whether an agent genuinely replans around new constraints—and also exposed a metric flaw (defeats carried no penalty) that we are fixing for v1.0.</p>
+</div>
+<h3>Capabilities under test</h3>
+<dl>
+<dt>Long-horizon dependency planning</dt><dd>Reasoning backward from a deadline to identify which construction prerequisites sit on the critical path, and revising build order when a dependency changes.</dd>
+<dt>Capital allocation</dt><dd>Estimating payback periods so the agent invests less in slow income sources as the horizon shortens—tested by changing the deadline on the same map.</dd>
+<dt>Decisions under partial observability</dt><dd>Paying an upfront time cost to scout hidden terrain when route choices are costly to reverse, then rerouting when new information invalidates the initial plan.</dd>
+<dt>Adversarial strategy</dt><dd>Adjusting timing when an active rival can seize a mine or town before an investment pays off. All v0.1 pilots ran solo; active opponents are planned for v1.0.</dd>
+</dl>
+<h3>Why build an independent procedural engine?</h3>
+<p>Fixed commercial games have fixed tech trees and well-known openings, making memorization hard to separate from planning. A standalone procedural engine generates both the faction’s building graph and the map from a seed, runs headless on CPU for fast deterministic replay, and lets us run controlled single-variable counterfactuals on the exact same world.</p>
+<h3>Would these skills transfer?</h3>
+<p>That remains an empirical question we plan to test directly by comparing the same agents across unfamiliar generated worlds and independently designed scheduling or budgeting problems. If strong game performance only predicts success on similar maps, that would weaken the transfer hypothesis.</p>
+</section>
+<section id="method">
+<h2>Benchmark design and methodology</h2>
+<h3>Procedural generation and fresh holdouts</h3>
+<p>Each seed generates factions with distinct creatures, costs and construction prerequisites alongside new terrain, passages and resource distributions. Because both rules and layout vary, a strategy memorized from one world should not carry over to the next. Generating fresh private holdouts as models improve requires no costly manual authoring.</p>
+<h3>Information and tool interface</h3>
+<p>Agents receive the rules and only what their heroes and towns have explored. They call tools to inspect state, move heroes, recruit units and construct buildings. Unexplored areas remain under fog of war, and each turn advances the game clock so detours compound over time.</p>
+<h3>Experimental controls &amp; interface sensitivity</h3>
+<p>Each episode begins with fresh context under identical per-turn call, query and action limits. Idle controls check for unearned credit, and reference runs establish achievability. In the matched frontier study, Astra ran directly at medium reasoning effort while Opus and Neon ran through a gateway with high and medium effort requested respectively (provider-applied effort was unobserved).</p>
+<p>Interface design matters: in a separate audit with decision models picking from generated menus, rewriting option phrasing and layout shifted uncapped scores sharply (TypeSafe Jev 19.2 → 53.7; GPT-6 Luna 43.2 → 69.1), and swapping option order changed choices on identical states. Heroes-Bench therefore freezes the tool interface across compared models and reports any interface changes separately.</p>
+<h3 id="verification">Deterministic replay and Harbor verification</h3>
+<p>Every recorded episode is verified offline by regenerating the world from its specification, replaying the action log headless on CPU, and confirming the final state and outcome—verifying losses as rigorously as wins. Independent replay requires private materials.</p>
+<p>Early trials used the Kaggle Model Proxy, while the graded, ladder and matched studies used direct or gateway provider access. Separately, we verified exported development tasks on <strong>Kaggle’s Harbor executor image</strong>: the idle control scored <code>0</code> and the reference bot scored <code>1</code> on both a medium map and an opaque-ID larger world, emitting standard reward artifacts (<code>reward.txt</code>, <code>reward.json</code>, <code>ctrf.json</code>) without exceptions. Integrating continuous graded scoring into the production Harbor verifier is part of our v1.0 release work.</p>
+<h3 id="scoring">Lessons from v0.1 scoring</h3>
+<p>In our earlier 24-episode pilot, we scored runs offline relative to a baseline (0) and reference (100), uncapped and equally weighted. Two weak references—gold and battles won—accounted for 75% of the Astra–Terra aggregate gap, and counting battle victories without penalizing defeats meant losing a fight could improve a score. For v1.0 we will report raw units alongside pre-registered, calibrated scoring rules, fix the combat metric, and require a verified on-time solution for every scored deadline task.</p>
+</section>
+<section id="pilot">
+<h2>Earlier graded pilot</h2>
+<p>Before the matched cross-provider study above (which reused three of these optimization objectives), we ran a 24-episode direct-provider pilot: three models attempted eight tasks once each across two development seeds. All 24 episodes met their scenario goals and passed replay verification—yet raw outcomes diverged sharply (for example, 11 vs. 8 vs. 3 mines held). Four objectives only required surviving to day 21 to qualify, confirming that binary pass/fail misses critical planning differences.</p>
+$table
+<h3 id="experiments">What remains hard?</h3>
+<p>In a separate 16-task difficulty ladder varying geography, economy, combat and combined constraints, GPT-6.3 Astra won <strong>12 of 16 primary tasks</strong> on single attempts; in one miss it never broke through either guarded exit from its starting region. Because we had not yet verified on-time solutions for those four misses, tight deadlines cannot yet be separated from model failure. For the scored v1.0 release, every deadline task will require a verified on-time reference solution before inclusion.</p>
+<p>In a separate four-game combined-objective pilot, Astra won all four, but both variants requiring mines finished on <strong>day 20 of 20</strong>—leaving zero margin for delay.</p>
+<h3 id="limitations">Limits of current evidence</h3>
+<p>Single-attempt development runs cannot estimate run-to-run variance, and prior Astra wins informed the selection of the three matched deadline tasks. In v1.0 we will run repeated trials on disjoint fresh worlds, freeze pre-registered grading rules in the Harbor verifier, and keep all scored holdouts strictly separate from development probes.</p>
+</section>
+<section id="release">
+<h2>Proposed v1.0 release (200 tasks)</h2>
+<p>We propose <strong>200 tasks</strong> across five challenge families on disjoint seeds: <strong>20 public demonstrations</strong> for hosted play (subject to delivery agreements), <strong>40 restricted tasks</strong> for external model evaluation under agreed access terms, and <strong>140 private holdouts</strong> reserved for protected scoring and periodic refresh. Hosted public play keeps the engine server-side. Development pilot runs and our 17 local challenges are separate from these target counts.</p>
+</section>
+<section id="play">
+<h2>Five challenge families</h2>
+<p>We propose four public demonstrations per family progressing from introductory to difficult. These are design targets; empirical difficulty will be calibrated during v1.0 validation.</p>
+<div class="families">$families</div>
+</section>
+<section id="roadmap">
+<h2>Roadmap</h2>
+<p>v0.1 proves the core engine, harness, replay verifier and Harbor container pipeline end to end. v1.0 scales from verified development pilots to a calibrated 200-task release with active opponents and a holdout refresh pipeline.</p>
+<h3>Built in v0.1</h3>
+$roadmap_built
+<h3>Next · v1.0 release</h3>
+$roadmap_next
+<h3>Later · Beyond v1.0</h3>
+$roadmap_later
+</section>
+<section id="founder">
+<h2>About the author</h2>
+<p>Eric Marcos built the Heroes-Bench strategy engine, evaluation harness and Harbor exporter. He brings ten years as co-founder and CTO of Hubtype and 25 years playing <em>Heroes of Might and Magic III</em>.</p>
+<h3 id="vcmi"><a href="https://github.com/ericmarcos/vcmi-ai">VCMI AI ↗</a></h3>
+<p>In a separate open-source project, Eric’s unofficial fork of <a href="https://github.com/vcmi/vcmi">VCMI</a> lets players compete against model opponents using tools or structured decisions, alongside a Battle Lab for repeatable encounter experiments. The upstream VCMI team created the underlying open-source engine; Heroes-Bench is independent of VCMI, and the fork does not reproduce these benchmark experiments.</p>
+<a id="contact" href="https://github.com/ericmarcos">Contact Eric on GitHub ↗</a>
+</section>
+</div></main>
+<footer><a href="#overview">Heroes-Bench ↑</a><div class="foot-links"><a href="#roadmap">Roadmap</a><a href="#pilot">Pilot results</a><a href="blog.html">Blog</a></div></footer>
+</body></html>

@@ -1,0 +1,25 @@
+objective,model,value,unit,better,scenario_success,replay_verified
+Gold held,GPT-6.3 Astra,112896,gold,higher,true,true
+Gold held,GPT-5.6 Terra,29969,gold,higher,true,true
+Gold held,GPT-5.6 Luna,18540,gold,higher,true,true
+Land explored,GPT-6.3 Astra,1296,tiles,higher,true,true
+Land explored,GPT-5.6 Terra,1146,tiles,higher,true,true
+Land explored,GPT-5.6 Luna,907,tiles,higher,true,true
+Mines held,GPT-6.3 Astra,11,mines,higher,true,true
+Mines held,GPT-5.6 Terra,8,mines,higher,true,true
+Mines held,GPT-5.6 Luna,3,mines,higher,true,true
+Battles won,GPT-6.3 Astra,35,victories,higher,true,true
+Battles won,GPT-5.6 Terra,17,victories,higher,true,true
+Battles won,GPT-5.6 Luna,12,victories,higher,true,true
+Capture all towns quickly,GPT-6.3 Astra,6,days,lower,true,true
+Capture all towns quickly,GPT-5.6 Terra,21,days,lower,true,true
+Capture all towns quickly,GPT-5.6 Luna,20,days,lower,true,true
+Build top dwelling,GPT-6.3 Astra,14,actions,lower,true,true
+Build top dwelling,GPT-5.6 Terra,31,actions,lower,true,true
+Build top dwelling,GPT-5.6 Luna,42,actions,lower,true,true
+Capture towns with fewer wins,GPT-6.3 Astra,2,victories,lower,true,true
+Capture towns with fewer wins,GPT-5.6 Terra,9,victories,lower,true,true
+Capture towns with fewer wins,GPT-5.6 Luna,5,victories,lower,true,true
+Reach hero level 7,GPT-6.3 Astra,8,days,lower,true,true
+Reach hero level 7,GPT-5.6 Terra,11,days,lower,true,true
+Reach hero level 7,GPT-5.6 Luna,25,days,lower,true,true
