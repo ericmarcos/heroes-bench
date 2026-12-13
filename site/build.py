@@ -6,6 +6,7 @@ from hashlib import sha256
 import shutil
 from pathlib import Path
 from string import Template
+from md import parse_post, render_markdown
 from panorama import png
 
 
@@ -115,16 +116,11 @@ out.mkdir()
 (out/'valley-loop.png').write_bytes(png(animated=True))
 (out/'index.html').write_text(Template((here/'index.html').read_text()).substitute(fields))
 
-posts = [
-    ('evaluation', '2026-12-13', 'Evaluating decision models in Heroes-Bench',
-     'Two models that can only pick from a list played our strategy tasks. Rewriting the list tripled one score and taught us what we were really measuring.'),
-    ('engine', '2026-12-06', 'How the engine generates new worlds',
-     'How we turned the strategic choices in Heroes of Might and Magic into a game with new factions, maps and trade-offs.'),
-    ('vcmi', '2026-12-03', 'Playing against language models in VCMI',
-     'Why we forked VCMI, how to set up a model opponent and what we want to try next.'),
-    ('foundations', '2026-11-29', 'Why I started Heroes-Bench',
-     'My background, the questions that led me here and why I think strategy games are worth studying.'),
-]
+posts = []
+for source in sorted((here/'posts').glob('*.md')):
+    meta, markdown_body = parse_post(source.read_text())
+    posts.append((source.stem, meta['date'], meta['title'], meta['summary'], render_markdown(markdown_body)))
+posts.sort(key=lambda post: (post[1], post[0]), reverse=True)
 journal = Template((here/'blog.html').read_text())
 def write_page(page, title, description, content, back=''):
     (out/page).write_text(journal.substitute(page=page, title=escape(title),
@@ -132,12 +128,11 @@ def write_page(page, title, description, content, back=''):
 
 entries = []
 back = '<a href="blog.html">← All posts</a>'
-for slug, day, title, summary in posts:
+for slug, day, title, summary, body in posts:
     page = slug + '.html'
     stamp = f'<time datetime="{day}">{date.fromisoformat(day).strftime("%b %d, %Y").replace(" 0", " ")}</time>'
     entries.append(f'<li><div>{stamp}</div><div><h2><a href="{page}">{escape(title)}</a></h2>'
                    f'<p>{escape(summary)}</p></div></li>')
-    body = (here/'posts'/page).read_text()
     write_page(page, title, summary, f'<article>{back}<div class="byline">{stamp} · Eric Marcos</div>'
                f'<h1>{escape(title)}</h1>{body}</article>', back)
 write_page('blog.html', 'Blog', 'Research notes on strategy games and evaluating AI agents.',
