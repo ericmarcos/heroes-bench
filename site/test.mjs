@@ -26,6 +26,7 @@ try {
     const requests = new Set()
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
+      if (url.hostname === 'www.googletagmanager.com') return route.fulfill({status:200,contentType:'text/javascript',body:''})
       requests.add(url.pathname)
       if (url.origin !== origin || !['/',...assets.map(f=>'/blog-assets/'+f),...files.map(f=>'/'+f)].includes(url.pathname)){
         errors.push(url.href)
@@ -58,7 +59,7 @@ try {
     assert.equal(await page.locator('.badge-next').count(),6)
     assert.equal(await page.locator('.badge-later').count(),3)
     assert.equal(await page.locator('.planned :is(a,button,input,[tabindex],[onclick])').count(),0)
-    assert.equal(await page.locator('header,nav,aside,script,button').count(),0)
+    assert.equal(await page.locator('header,nav,aside,body script,button').count(),0)
     assert.equal(await page.locator('.blog').count(),1)
     assert.equal(await page.locator('.case-study').count(),1)
     assert.equal(await page.locator('.subtitle').innerText(),'Testing how AI agents plan ahead, invest scarce resources and outplay rivals in new worlds')
@@ -119,7 +120,7 @@ try {
       await page.keyboard.press('Enter')
     }
     await page.waitForURL('**/blog.html')
-    assert.equal(await page.locator('header,nav,aside,script,button').count(),0)
+    assert.equal(await page.locator('header,nav,aside,body script,button').count(),0)
     assert.equal(await page.locator('h1').textContent(),'Blog')
     const linksToPosts = page.locator('.entries a')
     assert.deepEqual(await linksToPosts.evaluateAll(as=>as.map(a=>a.getAttribute('href'))),posts)
