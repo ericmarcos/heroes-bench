@@ -44,9 +44,15 @@ try {
     assert.deepEqual(await page.locator('.frontier i').evaluateAll(bars=>bars.map(b=>b.style.width)),
       ['94.04%','56.08%','79.53%','80%','44.44%','44.44%','100%','77.78%','77.78%'])
     const links = await page.locator('a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))
+    const repo = 'https://github.com/ericmarcos/heroes-bench'
+    const contact = ['mailto:ericmarcos.p@gmail.com',repo,'https://github.com/ericmarcos',
+      'https://www.linkedin.com/in/ericmarcospitarch/','https://x.com/ericmarcosp']
+    assert.deepEqual(await page.locator('#contact a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),contact)
+    assert.equal(await page.locator('.top-links .blog + a').getAttribute('href'),repo)
+    assert.equal(await page.locator('footer a[href="'+repo+'"]').count(),1)
     for (const link of new Set(links)) {
       if (link.startsWith('#')) assert.equal(await page.locator(link).count(),1,link)
-      else if(link.startsWith('https:')) assert.match(link,/^https:\/\/github.com\/(ericmarcos(\/vcmi-ai)?|vcmi\/vcmi)$/)
+      else if (/^(https:|mailto:)/.test(link)) assert([...contact,'https://github.com/ericmarcos/vcmi-ai','https://github.com/vcmi/vcmi'].includes(link),link)
       else assert((await page.request.get(origin+'/'+link)).ok())
     }
     assert.equal(await page.locator('#analysis, a[download], #results a, #pilot > a').count(),0)
