@@ -138,7 +138,10 @@ for slug, day, title, summary, body in posts:
 write_page('blog.html', 'Blog', 'Research notes on strategy games and evaluating AI agents.',
            '<h1>Blog</h1><ol class="entries">' + ''.join(entries) + '</ol>')
 (out/'blog-assets').mkdir()
-for screenshot in ['vcmi-opponents.png', 'vcmi-battle.png']:
+for screenshot in [
+    'vcmi-opponents.png', 'vcmi-battle.png',
+    'arena-finishes.svg', 'arena-leaderboard.svg', 'arena-limits.svg', 'arena-spend.svg', 'arena-towns.svg',
+]:
     shutil.copyfile(here/'blog-assets'/screenshot, out/'blog-assets'/screenshot)
 # Select motion in HTML, since embedded SVGs may miss OS preference changes.
 rider = (here/'traveler.svg').read_text()

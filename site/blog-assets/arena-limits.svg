@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="Arial, sans-serif" role="img"><title>How often did a limit end a turn without an action?</title><desc>All nine games. Each bar uses the model’s own active days. Queries don’t count as actions.</desc><rect width="100%" height="100%" fill="#faf8ef"/>
+<text x="32" y="35" text-anchor="start" font-size="15" font-weight="700" fill="#51626c">HEROESBENCH   /   ARENA PILOT</text>
+<text x="32" y="79" text-anchor="start" font-size="30" font-weight="700" fill="#192b33">How often did a limit end a turn without an action?</text>
+<text x="32" y="357" text-anchor="start" font-size="16" font-weight="400" fill="#51626c">All nine games. Each bar uses the model’s own active days. Queries don’t count as actions.</text>
+<rect x="175" y="106" width="16" height="16" rx="3" fill="#192b33"/>
+<text x="201" y="120" text-anchor="start" font-size="17" font-weight="400" fill="#192b33">Output cut off</text>
+<rect x="411" y="106" width="16" height="16" rx="3" fill="#bd8555"/>
+<text x="437" y="120" text-anchor="start" font-size="17" font-weight="400" fill="#192b33">Out of calls</text>
+<text x="32" y="176" text-anchor="start" font-size="21" font-weight="700" fill="#12645c">Astra</text>
+<rect x="175" y="151" width="475" height="37" rx="3" fill="#e5e3d8"/>
+<rect x="175" y="151" width="0.0" height="37" rx="3" fill="#192b33"/>
+<rect x="175.0" y="151" width="14.66" height="37" rx="3" fill="#bd8555"/>
+<text x="672" y="176" text-anchor="start" font-size="18" font-weight="700" fill="#192b33">5 / 162  (3.1%)</text>
+<text x="32" y="241" text-anchor="start" font-size="21" font-weight="700" fill="#a84821">Opus</text>
+<rect x="175" y="216" width="475" height="37" rx="3" fill="#e5e3d8"/>
+<rect x="175" y="216" width="31.86" height="37" rx="3" fill="#192b33"/>
+<rect x="206.86" y="216" width="57.93" height="37" rx="3" fill="#bd8555"/>
+<text x="672" y="241" text-anchor="start" font-size="18" font-weight="700" fill="#192b33">31 / 164  (18.9%)</text>
+<text x="32" y="306" text-anchor="start" font-size="21" font-weight="700" fill="#534399">Neon</text>
+<rect x="175" y="281" width="475" height="37" rx="3" fill="#e5e3d8"/>
+<rect x="175" y="281" width="150.36" height="37" rx="3" fill="#192b33"/>
+<rect x="325.36" y="281" width="109.35" height="37" rx="3" fill="#bd8555"/>
+<text x="672" y="306" text-anchor="start" font-size="18" font-weight="700" fill="#192b33">76 / 139  (54.7%)</text>
+</svg>
