@@ -6,8 +6,8 @@ import { readdirSync } from 'node:fs'
 import { once } from 'node:events'
 
 const folder = 'dist'
-const posts = ['arena-pilot.html','evaluation.html','engine.html','vcmi.html','foundations.html']
-const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','vcmi-battle.png','vcmi-opponents.png']
+const posts = ['open-weights.html','arena-pilot.html','evaluation.html','engine.html','vcmi.html','foundations.html']
+const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','open-actions.svg','open-finishes.svg','open-leaderboard.svg','open-mines.svg','vcmi-battle.png','vcmi-opponents.png']
 const files = [...posts,'blog-assets','blog.html','index.html','style.css','tower.svg','traveler-loop.svg','traveler.svg','valley-loop.png','valley.png']
 assert.deepEqual(readdirSync(folder).sort(), files.sort())
 assert.deepEqual(readdirSync(folder+'/blog-assets').sort(), assets)
@@ -135,7 +135,14 @@ try {
       await linksToPosts.nth(i).click()
       await page.waitForURL('**/'+post)
       assert.equal(await page.locator('h1').innerText(),title)
-      assert.equal(await page.locator('article img').count(),post==='arena-pilot.html'?5:post==='vcmi.html'?2:0)
+      assert.equal(await page.locator('article img').count(),post==='open-weights.html'?4:post==='arena-pilot.html'?5:post==='vcmi.html'?2:0)
+      if (post==='open-weights.html') {
+        const tables = page.locator('article table')
+        assert.equal(await tables.count(),2)
+        assert.deepEqual(await tables.first().locator('tbody td:last-child').allTextContents(),['45','12','6'])
+        assert.deepEqual(await tables.last().locator('tbody td:last-child').allTextContents(),['$47.77','$5.80','$3.75'])
+        assert.equal(await page.locator('article a[href="arena-pilot.html"]').count(),1)
+      }
       if (post==='arena-pilot.html') {
         assert.equal(await page.locator('article table').count(),2)
         assert.deepEqual(await page.locator('article table').last().locator('tbody td:last-child').allTextContents(),['30','6','6'])

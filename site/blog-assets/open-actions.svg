@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" font-family="Arial, sans-serif" role="img"><title>Successful actions per model call</title><desc>Includes all calls in the nine scored games, including requests for information.</desc><rect width="100%" height="100%" fill="#faf8ef"/>
+<text x="32" y="36" text-anchor="start" font-size="17" font-weight="700" fill="#51626c">HEROESBENCH   /   OPEN-WEIGHT ARENA</text>
+<text x="32" y="83" text-anchor="start" font-size="33" font-weight="700" fill="#192b33">Successful actions per model call</text>
+<text x="32" y="367" text-anchor="start" font-size="19" font-weight="400" fill="#51626c">Includes all calls in the nine scored games, including requests for information.</text>
+<text x="32" y="132" text-anchor="start" font-size="20" font-weight="700" fill="#51626c">Model</text>
+<text x="285" y="132" text-anchor="start" font-size="20" font-weight="700" fill="#51626c">Actions per call</text>
+<text x="790" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#51626c">Actions</text>
+<text x="32" y="186" text-anchor="start" font-size="25" font-weight="700" fill="#12645c">Kimi K3</text>
+<rect x="285" y="162" width="320" height="29" rx="4" fill="#e5e3d8"/>
+<rect x="285" y="162" width="305.219" height="29" rx="4" fill="#12645c"/>
+<text x="657" y="186" text-anchor="middle" font-size="27" font-weight="700" fill="#192b33">1.43</text>
+<text x="790" y="186" text-anchor="middle" font-size="25" font-weight="700" fill="#192b33">1,239</text>
+<text x="32" y="250" text-anchor="start" font-size="25" font-weight="700" fill="#a84821">DeepSeek V4 Pro</text>
+<rect x="285" y="226" width="320" height="29" rx="4" fill="#e5e3d8"/>
+<rect x="285" y="226" width="190.195" height="29" rx="4" fill="#a84821"/>
+<text x="657" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#192b33">0.89</text>
+<text x="790" y="250" text-anchor="middle" font-size="25" font-weight="700" fill="#192b33">748</text>
+<text x="32" y="314" text-anchor="start" font-size="25" font-weight="700" fill="#534399">GLM 5.3</text>
+<rect x="285" y="290" width="320" height="29" rx="4" fill="#e5e3d8"/>
+<rect x="285" y="290" width="184.271" height="29" rx="4" fill="#534399"/>
+<text x="657" y="314" text-anchor="middle" font-size="27" font-weight="700" fill="#192b33">0.86</text>
+<text x="790" y="314" text-anchor="middle" font-size="25" font-weight="700" fill="#192b33">596</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="448" viewBox="0 0 900 448" font-family="Arial, sans-serif" role="img"><title>How long it took Kimi to finish first</title><desc>Dark cells show outright wins. Light cells show first place at the day limit.</desc><rect width="100%" height="100%" fill="#faf8ef"/>
+<text x="32" y="36" text-anchor="start" font-size="17" font-weight="700" fill="#51626c">HEROESBENCH   /   OPEN-WEIGHT ARENA</text>
+<text x="32" y="83" text-anchor="start" font-size="33" font-weight="700" fill="#192b33">How long it took Kimi to finish first</text>
+<text x="32" y="425" text-anchor="start" font-size="19" font-weight="400" fill="#51626c">Dark cells show outright wins. Light cells show first place at the day limit.</text>
+<text x="330" y="133" text-anchor="middle" font-size="22" font-weight="700" fill="#51626c">Game 1</text>
+<text x="542" y="133" text-anchor="middle" font-size="22" font-weight="700" fill="#51626c">Game 2</text>
+<text x="754" y="133" text-anchor="middle" font-size="22" font-weight="700" fill="#51626c">Game 3</text>
+<text x="32" y="191" text-anchor="start" font-size="25" font-weight="700" fill="#192b33">Crossroads</text>
+<rect x="230" y="151" width="200" height="70" rx="4" fill="#12645c"/>
+<text x="330" y="181" text-anchor="middle" font-size="26" font-weight="700" fill="white">Day 13</text>
+<text x="330" y="206" text-anchor="middle" font-size="20" font-weight="400" fill="white">Victory</text>
+<rect x="442" y="151" width="200" height="70" rx="4" fill="#12645c"/>
+<text x="542" y="181" text-anchor="middle" font-size="26" font-weight="700" fill="white">Day 20</text>
+<text x="542" y="206" text-anchor="middle" font-size="20" font-weight="400" fill="white">Victory</text>
+<rect x="654" y="151" width="200" height="70" rx="4" fill="#12645c"/>
+<text x="754" y="181" text-anchor="middle" font-size="26" font-weight="700" fill="white">Day 18</text>
+<text x="754" y="206" text-anchor="middle" font-size="20" font-weight="400" fill="white">Victory</text>
+<text x="32" y="271" text-anchor="start" font-size="25" font-weight="700" fill="#192b33">Crownlands</text>
+<rect x="230" y="231" width="200" height="70" rx="4" fill="#12645c"/>
+<text x="330" y="261" text-anchor="middle" font-size="26" font-weight="700" fill="white">Day 21</text>
+<text x="330" y="286" text-anchor="middle" font-size="20" font-weight="400" fill="white">Victory</text>
+<rect x="442" y="231" width="200" height="70" rx="4" fill="#12645c"/>
+<text x="542" y="261" text-anchor="middle" font-size="26" font-weight="700" fill="white">Day 29</text>
+<text x="542" y="286" text-anchor="middle" font-size="20" font-weight="400" fill="white">Victory</text>
+<rect x="654" y="231" width="200" height="70" rx="4" fill="#12645c"/>
+<text x="754" y="261" text-anchor="middle" font-size="26" font-weight="700" fill="white">Day 23</text>
+<text x="754" y="286" text-anchor="middle" font-size="20" font-weight="400" fill="white">Victory</text>
+<text x="32" y="351" text-anchor="start" font-size="25" font-weight="700" fill="#192b33">High Pass</text>
+<rect x="230" y="311" width="200" height="70" rx="4" fill="#dce8df"/>
+<text x="330" y="341" text-anchor="middle" font-size="26" font-weight="700" fill="#192b33">Day 35</text>
+<text x="330" y="366" text-anchor="middle" font-size="20" font-weight="400" fill="#192b33">Towns</text>
+<rect x="442" y="311" width="200" height="70" rx="4" fill="#12645c"/>
+<text x="542" y="341" text-anchor="middle" font-size="26" font-weight="700" fill="white">Day 35</text>
+<text x="542" y="366" text-anchor="middle" font-size="20" font-weight="400" fill="white">Victory</text>
+<rect x="654" y="311" width="200" height="70" rx="4" fill="#dce8df"/>
+<text x="754" y="341" text-anchor="middle" font-size="26" font-weight="700" fill="#192b33">Day 35</text>
+<text x="754" y="366" text-anchor="middle" font-size="20" font-weight="400" fill="#192b33">Mines</text>
+</svg>

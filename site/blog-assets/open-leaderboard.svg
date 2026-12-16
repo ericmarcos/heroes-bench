@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" font-family="Arial, sans-serif" role="img"><title>Final leaderboard</title><desc>Seven outright wins and two first places at the deadline gave Kimi all 45 points.</desc><rect width="100%" height="100%" fill="#faf8ef"/>
+<text x="32" y="36" text-anchor="start" font-size="17" font-weight="700" fill="#51626c">HEROESBENCH   /   OPEN-WEIGHT ARENA</text>
+<text x="32" y="83" text-anchor="start" font-size="33" font-weight="700" fill="#192b33">Final leaderboard</text>
+<text x="32" y="367" text-anchor="start" font-size="19" font-weight="400" fill="#51626c">Seven outright wins and two first places at the deadline gave Kimi all 45 points.</text>
+<text x="32" y="132" text-anchor="start" font-size="20" font-weight="700" fill="#51626c">Model</text>
+<text x="285" y="132" text-anchor="start" font-size="20" font-weight="700" fill="#51626c">Points out of 45</text>
+<text x="790" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#51626c">First places</text>
+<text x="32" y="186" text-anchor="start" font-size="25" font-weight="700" fill="#12645c">Kimi K3</text>
+<rect x="285" y="162" width="320" height="29" rx="4" fill="#e5e3d8"/>
+<rect x="285" y="162" width="320" height="29" rx="4" fill="#12645c"/>
+<text x="657" y="186" text-anchor="middle" font-size="27" font-weight="700" fill="#192b33">45</text>
+<text x="790" y="186" text-anchor="middle" font-size="25" font-weight="700" fill="#192b33">9</text>
+<text x="32" y="250" text-anchor="start" font-size="25" font-weight="700" fill="#a84821">DeepSeek V4 Pro</text>
+<rect x="285" y="226" width="320" height="29" rx="4" fill="#e5e3d8"/>
+<rect x="285" y="226" width="85.3333" height="29" rx="4" fill="#a84821"/>
+<text x="657" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#192b33">12</text>
+<text x="790" y="250" text-anchor="middle" font-size="25" font-weight="700" fill="#192b33">0</text>
+<text x="32" y="314" text-anchor="start" font-size="25" font-weight="700" fill="#534399">GLM 5.3</text>
+<rect x="285" y="290" width="320" height="29" rx="4" fill="#e5e3d8"/>
+<rect x="285" y="290" width="42.6667" height="29" rx="4" fill="#534399"/>
+<text x="657" y="314" text-anchor="middle" font-size="27" font-weight="700" fill="#192b33">6</text>
+<text x="790" y="314" text-anchor="middle" font-size="25" font-weight="700" fill="#192b33">0</text>
+</svg>
