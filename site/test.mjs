@@ -6,8 +6,8 @@ import { readdirSync } from 'node:fs'
 import { once } from 'node:events'
 
 const folder = 'dist'
-const posts = ['open-weights.html','arena-pilot.html','evaluation.html','engine.html','vcmi.html','foundations.html']
-const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','open-actions.svg','open-finishes.svg','open-leaderboard.svg','open-mines.svg','vcmi-battle.png','vcmi-opponents.png']
+const posts = ['transfer.html','open-weights.html','arena-pilot.html','evaluation.html','engine.html','vcmi.html','foundations.html']
+const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','open-actions.svg','open-finishes.svg','open-leaderboard.svg','open-mines.svg','transfer-gains.svg','vcmi-battle.png','vcmi-opponents.png']
 const files = [...posts,'blog-assets','blog.html','index.html','style.css','tower.svg','traveler-loop.svg','traveler.svg','valley-loop.png','valley.png']
 assert.deepEqual(readdirSync(folder).sort(), files.sort())
 assert.deepEqual(readdirSync(folder+'/blog-assets').sort(), assets)
@@ -35,7 +35,9 @@ try {
       return route.continue()
     })
     await page.goto(origin)
-    assert.equal(await page.locator('h1').textContent(),'Heroes-Bench 0.1')
+    assert.equal(await page.locator('h1').textContent(),'Heroes-Bench 0.2')
+    assert.deepEqual(await page.locator('#new a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),['arena-pilot.html','open-weights.html','transfer.html'])
+    assert.match(await page.locator('#new .caption').innerText(), /from 0\.1/)
     assert(await page.locator('.frontier').isVisible())
     assert.deepEqual(await page.locator('.frontier td').allTextContents(),[
       '117,546','70,103','99,415','5','9','9','14','18','18',
@@ -60,8 +62,8 @@ try {
     assert.match(await note.innerText(), /Harder settings exist/)
     assert(await note.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)<=14))
     assert.equal(await page.locator('#pilot td').count(),24)
-    assert.equal(await page.locator('.planned li').count(),14)
-    assert.equal(await page.locator('.badge-built').count(),5)
+    assert.equal(await page.locator('.planned li').count(),18)
+    assert.equal(await page.locator('.badge-built').count(),9)
     assert.equal(await page.locator('.badge-next').count(),6)
     assert.equal(await page.locator('.badge-later').count(),3)
     assert.equal(await page.locator('.planned :is(a,button,input,[tabindex],[onclick])').count(),0)
@@ -135,7 +137,10 @@ try {
       await linksToPosts.nth(i).click()
       await page.waitForURL('**/'+post)
       assert.equal(await page.locator('h1').innerText(),title)
-      assert.equal(await page.locator('article img').count(),post==='open-weights.html'?4:post==='arena-pilot.html'?5:post==='vcmi.html'?2:0)
+      assert.equal(await page.locator('article img').count(),post==='transfer.html'?1:post==='open-weights.html'?4:post==='arena-pilot.html'?5:post==='vcmi.html'?2:0)
+      if (post==='transfer.html') {
+        assert.deepEqual(await page.locator('article tbody td:nth-child(4)').allTextContents(),['+5.7','+2.9','+1.9','+0.2'])
+      }
       if (post==='open-weights.html') {
         const tables = page.locator('article table')
         assert.equal(await tables.count(),2)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heroes-Bench 0.1 — Planning, investing and rivalry in new worlds</title>
+<title>Heroes-Bench 0.2 — Planning, investing and rivalry in new worlds</title>
 <meta name="description" content="A research benchmark testing how AI agents plan ahead, invest scarce resources and outplay rivals in procedurally generated strategy worlds.">
 <link rel="canonical" href="https://heroesbench.com/">
 <link rel="icon" href="tower.svg">
@@ -23,7 +23,7 @@
 </div>
 <div class="intro">
 <div>
-<h1>Heroes-Bench <span>0.1</span></h1>
+<h1>Heroes-Bench <span>0.2</span></h1>
 <p class="subtitle">Testing how AI agents plan ahead, invest scarce resources and outplay rivals in new worlds</p>
 <p>Inspired by <em>Heroes of Might and Magic III</em>, Heroes-Bench runs on its own engine and generates a new world for every game, with new factions, maps and economy, so no agent can win from memory. We’re building it to be the proving ground where AI agents show they can plan for the long run, against the clock and against each other.</p>
 </div>
@@ -39,8 +39,17 @@
 </div>
 </div>
 <div class="reading">
+<section id="new">
+<h2>What’s new in 0.2</h2>
+<ul>
+<li><strong>Models now play each other.</strong> In HeroesBench Arena, three models compete on the same map. GPT-6.3 Astra won eight of nine games outright in the <a href="arena-pilot.html">frontier pilot</a>, though only six counted toward its provisional standings. Kimi K3 finished first in all nine <a href="open-weights.html">open-weight games</a>.</li>
+<li><strong>Battle training carried over to another engine.</strong> A small policy trained only on generated Heroes-Bench battles raised its win rate against VCMI’s battle AI from 41.9% to 47.6%. The gain varied widely between training runs. <a href="transfer.html">Read the study and its limits</a>.</li>
+<li><strong>The engine supports more kinds of games.</strong> It now has teams, games for up to eight players, fuller siege rules and standalone battles. The engine remains private.</li>
+</ul>
+<p class="caption">The model results below are from 0.1. What models see and the tools they use have changed since then, so future scores won’t be directly comparable with these.</p>
+</section>
 <section id="results">
-<h2>Matched frontier pilot</h2>
+<h2>Matched frontier pilot (0.1)</h2>
 <p>Binary pass/fail hides wide differences in long-horizon planning. On six development tasks played under matched rules, tools and information, three frontier models separated sharply on resource optimization while running up against the final day on combined deadlines.</p>
 <figure class="primary-results">
 $frontier
@@ -89,12 +98,13 @@ $scores
 <dt>Long-horizon dependency planning</dt><dd>Reasoning backward from a deadline to identify which construction prerequisites sit on the critical path, and revising build order when a dependency changes.</dd>
 <dt>Capital allocation</dt><dd>Estimating payback periods so the agent invests less in slow income sources as the horizon shortens—tested by changing the deadline on the same map.</dd>
 <dt>Decisions under partial observability</dt><dd>Paying an upfront time cost to scout hidden terrain when route choices are costly to reverse, then rerouting when new information invalidates the initial plan.</dd>
-<dt>Adversarial strategy</dt><dd>Adjusting timing when an active rival can seize a mine or town before an investment pays off. All v0.1 pilots ran solo; active opponents are planned for v1.0.</dd>
+<dt>Adversarial strategy</dt><dd>Adjusting timing when an active rival can seize a mine or town before an investment pays off. The 0.1 results on this page come from solo games. Models face rivals in our Arena tournaments, and scored tasks with active opponents are planned for v1.0.</dd>
 </dl>
 <h3>Why build an independent procedural engine?</h3>
 <p>Fixed commercial games have fixed tech trees and well-known openings, making memorization hard to separate from planning. A standalone procedural engine generates both the faction’s building graph and the map from a seed, runs headless on CPU for fast deterministic replay, and lets us run controlled single-variable counterfactuals on the exact same world.</p>
 <h3>Would these skills transfer?</h3>
-<p>That remains an empirical question we plan to test directly by comparing the same agents across unfamiliar generated worlds and independently designed scheduling or budgeting problems. If strong game performance only predicts success on similar maps, that would weaken the transfer hypothesis.</p>
+<p>We have a first, narrow answer for battles. A small policy trained in our generated worlds <a href="transfer.html">won more often in VCMI</a>, a separate engine. That study used simple field battles and no language models.</p>
+<p>Whether planning skill carries over beyond games remains open. We plan to test it by comparing the same agents across unfamiliar generated worlds and independently designed scheduling or budgeting problems. If strong game performance only predicts success on similar maps, that would weaken the transfer hypothesis.</p>
 </section>
 <section id="method">
 <h2>Benchmark design and methodology</h2>
@@ -112,7 +122,7 @@ $scores
 <p>In our earlier 24-episode pilot, we scored runs offline relative to a baseline (0) and reference (100), uncapped and equally weighted. Two weak references—gold and battles won—accounted for 75% of the Astra–Terra aggregate gap, and counting battle victories without penalizing defeats meant losing a fight could improve a score. For v1.0 we will report raw units alongside pre-registered, calibrated scoring rules, fix the combat metric, and require a verified on-time solution for every scored deadline task.</p>
 </section>
 <section id="pilot">
-<h2>Earlier graded pilot</h2>
+<h2>Earlier graded pilot (0.1)</h2>
 <p>Before the matched cross-provider study above (which reused three of these optimization objectives), we ran a 24-episode direct-provider pilot: three models attempted eight tasks once each across two development seeds. All 24 episodes met their scenario goals and passed replay verification—yet raw outcomes diverged sharply (for example, 11 vs. 8 vs. 3 mines held). Four objectives only required surviving to day 21 to qualify, confirming that binary pass/fail misses critical planning differences.</p>
 $table
 <h3 id="experiments">What remains hard?</h3>
@@ -132,7 +142,9 @@ $table
 </section>
 <section id="roadmap">
 <h2>Roadmap</h2>
-<p>v0.1 proves the core engine, harness, replay verifier and Harbor container pipeline end to end. v1.0 scales from verified development pilots to a calibrated 200-task release with active opponents and a holdout refresh pipeline.</p>
+<p>v0.1 proved the core engine, harness, replay verifier and Harbor container pipeline end to end. v0.2 adds games between models and a first battle transfer study. v1.0 scales from verified development pilots to a calibrated 200-task release with active opponents and a holdout refresh pipeline.</p>
+<h3>Built in v0.2</h3>
+$roadmap_new
 <h3>Built in v0.1</h3>
 $roadmap_built
 <h3>Next · v1.0 release</h3>
@@ -144,7 +156,7 @@ $roadmap_later
 <h2>About the author</h2>
 <p>Eric Marcos built the Heroes-Bench strategy engine, evaluation harness and Harbor exporter. He brings ten years as co-founder and CTO of Hubtype and 25 years playing <em>Heroes of Might and Magic III</em>.</p>
 <h3 id="vcmi"><a href="https://github.com/ericmarcos/vcmi-ai">VCMI AI ↗</a></h3>
-<p>In a separate open-source project, Eric’s unofficial fork of <a href="https://github.com/vcmi/vcmi">VCMI</a> lets players compete against model opponents using tools or structured decisions, alongside a Battle Lab for repeatable encounter experiments. The upstream VCMI team created the underlying open-source engine; Heroes-Bench is independent of VCMI, and the fork does not reproduce these benchmark experiments.</p>
+<p>In a separate open-source project, Eric’s unofficial fork of <a href="https://github.com/vcmi/vcmi">VCMI</a> lets players compete against model opponents using tools or structured decisions, alongside a Battle Lab for repeatable encounter experiments. The upstream VCMI team created the underlying open-source engine; Heroes-Bench is independent of VCMI. Our 0.2 transfer study used a local build of the fork as its second engine, but the fork alone does not reproduce these benchmark experiments.</p>
 </section>
 <section id="contact">
 <h2>Contact</h2>

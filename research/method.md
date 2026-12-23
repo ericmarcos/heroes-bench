@@ -20,7 +20,7 @@ Offline grading gave zero for a missed goal. Otherwise a linear scale awarded ze
 
 ## Next tests
 
-Repeat attempts to measure variation, compare interfaces and check that stronger references leave room for improvement. Separate fresh holdouts from development worlds. Require an on-time verified solution before treating a deadline as a scoring standard. These game results do not establish transfer outside the environment.
+Repeat attempts to measure variation, compare interfaces and check that stronger references leave room for improvement. Separate fresh holdouts from development worlds. Require an on-time verified solution before treating a deadline as a scoring standard. The [battle transfer study](experiments.md) found a gain in one other game engine for a small trained policy. These results do not establish transfer outside games.
 
 ## Exploratory frontier score
 

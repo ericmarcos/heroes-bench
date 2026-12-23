@@ -1,10 +1,20 @@
-# Heroes-Bench 0.1
+# Heroes-Bench 0.2
 
-Public research companion for [Heroes-Bench](https://heroesbench.com/), a benchmark in testing for long-horizon planning in generated strategy worlds. This tree contains the static website, development findings and curated outcomes from the [18-episode matched frontier study](results/frontier.csv) and [24-episode graded pilot](results/pilot.csv). The engine, playable tasks and replay materials remain private. [VCMI AI](https://github.com/ericmarcos/vcmi-ai) is separate open-source engineering work.
+Public research companion for [Heroes-Bench](https://heroesbench.com/), a benchmark in testing for long-horizon planning in generated strategy worlds. This tree contains the static website, development findings and curated outcomes from the [18-episode matched frontier study](results/frontier.csv), [24-episode graded pilot](results/pilot.csv) and [battle transfer study](results/transfer.csv). The engine, playable tasks and replay materials remain private. [VCMI AI](https://github.com/ericmarcos/vcmi-ai) is separate open-source engineering work.
+
+## What’s new in 0.2
+
+- **Games between models.** Two nine-game Arena tournaments with [frontier](site/posts/arena-pilot.md) and [open-weight](site/posts/open-weights.md) models.
+- **Battle transfer.** A small policy trained only on generated battles raised its win rate against VCMI’s battle AI from 41.9% to 47.6%. The gain varied widely between training runs. See the [article](site/posts/transfer.md).
+- **Engine.** Teams, up to eight players, fuller siege rules and standalone battles.
+
+The frontier study and graded pilot are 0.1 results. The information and tools given to models have changed since, so their scores are not directly comparable with future runs.
+
+## Earlier findings
 
 In the earlier graded pilot, three models each attempted eight objectives once on two development seeds. Every scenario passed, but the raw outcomes varied. Four survival gates were easy, two weak references dominated one aggregate comparison and the sample cannot establish a general ranking. See the [method](research/method.md), [experiments](research/experiments.md), [case studies](research/cases.md) and [data dictionary](results/README.md).
 
-## Reproduce the exploratory frontier score and earlier pilot table
+## Reproduce the published tables
 
 From this directory with Python 3.9 or later, run the following commands.
 
@@ -12,9 +22,10 @@ From this directory with Python 3.9 or later, run the following commands.
 python3 -B -m unittest discover -s analysis
 python3 -B analysis/frontier.py
 python3 -B analysis/compare.py
+python3 -B analysis/transfer.py
 ```
 
-The final command prints the site's HTML table. It reproduces arithmetic and presentation only. Independent replay verification requires private materials.
+The last two commands print the site's HTML tables. Add `--chart` to the final one for its figure. They reproduce arithmetic and presentation only. Independent replay verification requires private materials.
 
 ## Build and preview
 

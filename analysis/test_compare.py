@@ -42,3 +42,25 @@ class Frontier(unittest.TestCase):
         rows[0][4], rows[1][4] = '150000', '3'
         self.assertEqual(scores(rows)[0][1], 100)
         self.assertEqual(scores(rows)[1:], other_scores)
+
+class Transfer(unittest.TestCase):
+    def test_article_matches_data(self):
+        from transfer import table
+        post = Path(__file__).resolve().parents[1] / 'site' / 'posts' / 'transfer.md'
+        self.assertIn(table(), post.read_text(encoding='utf8'))
+
+    def test_summary(self):
+        from transfer import read_results
+        results = read_results()
+        self.assertEqual([round(v, 1) for v in results['vcmi', 'built_in_ai', 'broad', 'all']], [47.6, 5.7, 3.1, 8.5])
+        self.assertEqual([round(results['vcmi', 'built_in_ai', 'broad', r][1], 1) for r in '123'], [9.4, 4.6, 3.1])
+
+    def test_invalid(self):
+        from transfer import DATA as path, read_results
+        lines = path.read_text().splitlines()
+        for bad in [lines[:-1], lines + lines[-1:], [lines[0], lines[1], lines[2].replace(',246,', ',247,')] + lines[3:]]:
+            with self.subTest(rows=len(bad)), tempfile.TemporaryDirectory() as folder:
+                copy = Path(folder) / 'bad.csv'
+                copy.write_text('\n'.join(bad))
+                with self.assertRaises(ValueError):
+                    read_results(copy)

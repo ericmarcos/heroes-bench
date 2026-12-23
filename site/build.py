@@ -14,6 +14,7 @@ here = Path(__file__).resolve().parent
 root = here.parent
 sys.path.insert(0, str(root / 'analysis'))
 from compare import table
+from transfer import chart as transfer_chart
 from frontier import MODELS, TARGETS, credit, read_results, scores
 
 REASONING = {
@@ -68,6 +69,12 @@ def frontier_chart(rows):
 
 
 roadmap = {
+    'roadmap_new': ('Built', 'badge-built', [
+        ('HeroesBench Arena', 'Two nine-game tournaments, each with three models sharing a map, rotated starting positions and replay checks.'),
+        ('Battle transfer study', 'A policy trained on generated battles and tested in VCMI, with the question and success rule fixed before training.'),
+        ('Teams and larger games', 'Up to eight players, with optional alliances that can share vision and resources.'),
+        ('Standalone battles and shared environment', 'Battles without a map, and one interface for training and testing battle policies in both engines.'),
+    ]),
     'roadmap_built': ('Built', 'badge-built', [
         ('Procedural strategy engine', 'Standalone turn-based engine generating factions, creature rosters, building prerequisites, resources, maps and fog of war.'),
         ('Multi-provider evaluation harness', 'Matched tool-use loop with fresh episode context, per-turn caps, spend tracking and automated run audits.'),
@@ -79,9 +86,9 @@ roadmap = {
         ('200-task release split', '20 public demonstrations, 40 restricted evaluation tasks and 140 private holdouts across five families on disjoint seeds, each deadline gated by a verified on-time solution.'),
         ('Graded Harbor verifier & calibrated scoring', 'Pre-registered continuous metrics integrated into the container verifier, replacing offline-only pilot scoring and weak references.'),
         ('Multi-model baseline suite & repeat trials', 'Repeated runs across frontier providers with cost, latency and trajectory audits powering an official validated leaderboard.'),
-        ('Adversarial & multi-agent strategy', 'Active opponents contesting mines, routes and timing windows to evaluate competitive adaptation.'),
+        ('Adversarial & multi-agent tasks', 'Active opponents contesting mines, routes and timing windows in calibrated tasks, building on the Arena tournaments.'),
         ('Hosted public play & replay explorer', 'Browser play for the 20 public challenges, turn-by-turn decision replay inspection and human baseline submissions.'),
-        ('Public research repository & developer onboarding', 'Published site, curated data and reproduction scripts after publication review, plus Agent SDK, example agent and Harbor access subject to partner terms.'),
+        ('Developer onboarding', 'Agent SDK, example agent and Harbor access, subject to partner terms.'),
     ]),
     'roadmap_later': ('Later', 'badge-later', [
         ('Scheduled holdout refresh', 'Deterministic generation and verification of fresh private worlds to keep scored worlds unseen as models improve.'),
@@ -144,6 +151,7 @@ for screenshot in [
     'arena-finishes.svg', 'arena-leaderboard.svg', 'arena-limits.svg', 'arena-spend.svg', 'arena-towns.svg',
 ]:
     shutil.copyfile(here/'blog-assets'/screenshot, out/'blog-assets'/screenshot)
+(out/'blog-assets'/'transfer-gains.svg').write_text(transfer_chart(), encoding='utf8')
 # Select motion in HTML, since embedded SVGs may miss OS preference changes.
 rider = (here/'traveler.svg').read_text()
 start = rider.index('<style id="animation">')

@@ -1,5 +1,13 @@
 # Development studies
 
+## Battle transfer study · 23 December 2026
+
+A policy that scores each legal battle order from 22 numbers was trained on generated Heroes-Bench battles, then tested in VCMI against its battle AI. The question, test battles and success rule were fixed before training. Its win rate rose from 41.9% to 47.6%, a change of 5.7 points with a 95% interval from 3.1 to 8.5. The primary hypothesis was supported.
+
+The three training runs gained 9.4, 4.6 and 3.1 points. The interval covers the choice of battles and leaves out this variation. Training on many worlds did no better than training on one. Results on new generated worlds and on the held-out Heroes III-style rules were inconclusive.
+
+The VCMI battles used 84 creatures, open ground and three damage spells, without sieges or adventure maps. Of the 9,600 battles in VCMI, 44 reached the limit of 1,500 decisions and scored zero. A first plan was replaced after early training exposed an adapter bug, before any policy finished training or played a test battle. The [observations](../results/transfer.csv) cover every run. No language model was tested.
+
 ## Matched frontier study · 13 December 2026
 
 GPT-6.3 Astra, Claude Opus 5.5 and Gemini 4 Neon each played six development tasks once under matched rules, tools and information. All 18 outcomes passed replay verification. The original plan included nine deadline repeats. A budget projection after four games led us to cancel the entire repeat phase. The [observations](../results/frontier.csv) cannot estimate consistency across attempts.

@@ -25,6 +25,9 @@
 !/site/traveler.svg
 !/results/frontier.csv
 !/analysis/frontier.py
+!/results/transfer.csv
+!/analysis/transfer.py
+!/site/posts/transfer.md
 !/site/posts/
 !/site/posts/foundations.md
 !/site/posts/vcmi.md
