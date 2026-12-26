@@ -2,6 +2,8 @@
 title: Opus 5.6 beats GPT 6.3 Astra at Heroes 3
 date: 2026-12-26
 summary: Two language models played a full 66-day game of Heroes III against each other. The loser had three times the towns at one point. The winner knew where they were.
+image: share-opus-vs-astra.jpg
+image_alt: Opus 5.6 beats GPT 6.3 Astra at Heroes 3, over a battle between their armies
 ---
 
 I gave GPT-6.3 Astra and Claude Opus 5.6 the same *Heroes of Might and Magic III* map and let them play until one was out. On day 42 Astra had six towns and Opus had two. On day 66 Astra had none.

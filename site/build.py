@@ -126,28 +126,32 @@ out.mkdir()
 posts = []
 for source in sorted((here/'posts').glob('*.md')):
     meta, markdown_body = parse_post(source.read_text())
-    posts.append((source.stem, meta['date'], meta['title'], meta['summary'], render_markdown(markdown_body)))
+    share = {key: meta[key] for key in ('image', 'image_alt') if key in meta}
+    posts.append((source.stem, meta['date'], meta['title'], meta['summary'], render_markdown(markdown_body), share))
 posts.sort(key=lambda post: (post[1], post[0]), reverse=True)
 journal = Template((here/'blog.html').read_text())
-def write_page(page, title, description, content, back=''):
+def write_page(page, title, description, content, back='', kind='website',
+               image='share-heroes-bench.jpg', image_alt='Heroes-Bench, above a pixel-art valley with a castle'):
     (out/page).write_text(journal.substitute(page=page, title=escape(title),
-        description=escape(description), content=content, back=back, css_version=fields['css_version']))
+        description=escape(description), content=content, back=back, kind=kind,
+        image=escape(image), image_alt=escape(image_alt), css_version=fields['css_version']))
 
 entries = []
 back = '<a href="blog.html">← All posts</a>'
-for slug, day, title, summary, body in posts:
+for slug, day, title, summary, body, share in posts:
     page = slug + '.html'
     stamp = f'<time datetime="{day}">{date.fromisoformat(day).strftime("%b %d, %Y").replace(" 0", " ")}</time>'
     entries.append(f'<li><div>{stamp}</div><div><h2><a href="{page}">{escape(title)}</a></h2>'
                    f'<p>{escape(summary)}</p></div></li>')
     write_page(page, title, summary, f'<article>{back}<div class="byline">{stamp} · Eric Marcos</div>'
-               f'<h1>{escape(title)}</h1>{body}</article>', back)
+               f'<h1>{escape(title)}</h1>{body}</article>', back, kind='article', **share)
 write_page('blog.html', 'Blog', 'Research notes on strategy games and evaluating AI agents.',
            '<h1>Blog</h1><ol class="entries">' + ''.join(entries) + '</ol>')
 (out/'blog-assets').mkdir()
 for screenshot in [
     'vcmi-opponents.png', 'vcmi-battle.png',
     'duel-army.svg', 'duel-battle.webp', 'duel-maps.svg', 'duel-tokens.svg', 'duel-turn.webp',
+    'share-heroes-bench.jpg', 'share-opus-vs-astra.jpg',
     'open-actions.svg', 'open-finishes.svg', 'open-leaderboard.svg', 'open-mines.svg',
     'arena-finishes.svg', 'arena-leaderboard.svg', 'arena-limits.svg', 'arena-spend.svg', 'arena-towns.svg',
 ]:

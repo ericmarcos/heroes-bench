@@ -2,15 +2,25 @@ import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { once } from 'node:events'
 
 const folder = 'dist'
 const posts = ['opus-vs-astra.html','transfer.html','open-weights.html','arena-pilot.html','evaluation.html','engine.html','vcmi.html','foundations.html']
-const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','duel-army.svg','duel-battle.webp','duel-maps.svg','duel-tokens.svg','duel-turn.webp','open-actions.svg','open-finishes.svg','open-leaderboard.svg','open-mines.svg','transfer-gains.svg','vcmi-battle.png','vcmi-opponents.png']
+const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','duel-army.svg','duel-battle.webp','duel-maps.svg','duel-tokens.svg','duel-turn.webp','open-actions.svg','open-finishes.svg','open-leaderboard.svg','open-mines.svg','share-heroes-bench.jpg','share-opus-vs-astra.jpg','transfer-gains.svg','vcmi-battle.png','vcmi-opponents.png']
 const files = [...posts,'blog-assets','blog.html','index.html','style.css','tower.svg','traveler-loop.svg','traveler.svg','valley-loop.png','valley.png']
 assert.deepEqual(readdirSync(folder).sort(), files.sort())
 assert.deepEqual(readdirSync(folder+'/blog-assets').sort(), assets)
+for (const file of [...posts,'blog.html','index.html']) {
+  const html = readFileSync(folder+'/'+file,'utf8')
+  const meta = name => html.match(new RegExp('<meta (?:property|name)="'+name+'" content="([^"]+)">'))?.[1]
+  const image = file==='opus-vs-astra.html'?'share-opus-vs-astra.jpg':'share-heroes-bench.jpg'
+  assert.equal(meta('og:image'),'https://heroesbench.com/blog-assets/'+image,file)
+  assert.equal(meta('og:type'),posts.includes(file)?'article':'website',file)
+  assert.equal(meta('og:description'),meta('description'),file)
+  assert(html.includes('<title>'+meta('og:title')),file)
+  assert(meta('og:image:alt') && meta('twitter:card')==='summary_large_image',file)
+}
 const server = spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1','--directory',folder],{stdio:['ignore','pipe','ignore']})
 let browser
 try {
