@@ -147,6 +147,7 @@ write_page('blog.html', 'Blog', 'Research notes on strategy games and evaluating
 (out/'blog-assets').mkdir()
 for screenshot in [
     'vcmi-opponents.png', 'vcmi-battle.png',
+    'duel-army.svg', 'duel-battle.webp', 'duel-maps.svg', 'duel-tokens.svg', 'duel-turn.webp',
     'open-actions.svg', 'open-finishes.svg', 'open-leaderboard.svg', 'open-mines.svg',
     'arena-finishes.svg', 'arena-leaderboard.svg', 'arena-limits.svg', 'arena-spend.svg', 'arena-towns.svg',
 ]:

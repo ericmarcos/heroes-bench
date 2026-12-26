@@ -6,8 +6,8 @@ import { readdirSync } from 'node:fs'
 import { once } from 'node:events'
 
 const folder = 'dist'
-const posts = ['transfer.html','open-weights.html','arena-pilot.html','evaluation.html','engine.html','vcmi.html','foundations.html']
-const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','open-actions.svg','open-finishes.svg','open-leaderboard.svg','open-mines.svg','transfer-gains.svg','vcmi-battle.png','vcmi-opponents.png']
+const posts = ['opus-vs-astra.html','transfer.html','open-weights.html','arena-pilot.html','evaluation.html','engine.html','vcmi.html','foundations.html']
+const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','duel-army.svg','duel-battle.webp','duel-maps.svg','duel-tokens.svg','duel-turn.webp','open-actions.svg','open-finishes.svg','open-leaderboard.svg','open-mines.svg','transfer-gains.svg','vcmi-battle.png','vcmi-opponents.png']
 const files = [...posts,'blog-assets','blog.html','index.html','style.css','tower.svg','traveler-loop.svg','traveler.svg','valley-loop.png','valley.png']
 assert.deepEqual(readdirSync(folder).sort(), files.sort())
 assert.deepEqual(readdirSync(folder+'/blog-assets').sort(), assets)
@@ -27,6 +27,7 @@ try {
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
       if (url.hostname === 'www.googletagmanager.com') return route.fulfill({status:200,contentType:'text/javascript',body:''})
+      if (url.hostname === 'www.youtube-nocookie.com') return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Video</title>'})
       requests.add(url.pathname)
       if (url.origin !== origin || !['/',...assets.map(f=>'/blog-assets/'+f),...files.map(f=>'/'+f)].includes(url.pathname)){
         errors.push(url.href)
@@ -137,7 +138,12 @@ try {
       await linksToPosts.nth(i).click()
       await page.waitForURL('**/'+post)
       assert.equal(await page.locator('h1').innerText(),title)
-      assert.equal(await page.locator('article img').count(),post==='transfer.html'?1:post==='open-weights.html'?4:post==='arena-pilot.html'?5:post==='vcmi.html'?2:0)
+      assert.equal(await page.locator('article img').count(),post==='opus-vs-astra.html'?5:post==='transfer.html'?1:post==='open-weights.html'?4:post==='arena-pilot.html'?5:post==='vcmi.html'?2:0)
+      if (post==='opus-vs-astra.html') {
+        const video = page.locator('article iframe')
+        assert.equal(await video.getAttribute('src'),'https://www.youtube-nocookie.com/embed/xss6v0l3UQk')
+        assert(await video.getAttribute('title'))
+      }
       if (post==='transfer.html') {
         assert.deepEqual(await page.locator('article tbody td:nth-child(4)').allTextContents(),['+5.7','+2.9','+1.9','+0.2'])
       }
