@@ -6,11 +6,11 @@ image: share-opus-vs-astra.jpg
 image_alt: Opus 5.6 beats GPT 6.3 Astra at Heroes 3, over a battle between their armies
 ---
 
-I gave GPT-6.3 Astra and Claude Opus 5.6 the same *Heroes of Might and Magic III* map and let them play until one was out. On day 42 Astra had six towns and Opus had two. On day 66 Astra had none.
+GPT-6.3 Astra and Claude Opus 5.6 played a full game of *Heroes of Might and Magic III* against each other. It took 66 days and Opus won.
 
-The game ran in [VCMI AI](https://github.com/ericmarcos/vcmi-ai), our fork of the open-source engine [VCMI](https://github.com/vcmi/vcmi). The fork lets a language model take any player’s seat, [against you](vcmi.html) or against another model.
+I honestly expected that. I’ve played a few games against Astra myself and won every time by a comfortable margin ([here’s one of them](https://www.youtube.com/watch?v=-ZnIK2TAtWg), with Astra on high).
 
-Both models played at medium reasoning effort on an extra-large map, on Impossible difficulty. Astra got Stronghold, in red. Opus got Castle, in blue. They decided where to explore, what to build and whom to attack. VCMI’s own AI fought the battles for both, so this was a contest of planning, not battle tactics.
+They played on [VCMI AI](https://github.com/ericmarcos/vcmi-ai), our fork of [VCMI](https://github.com/vcmi/vcmi), the open-source engine for Heroes III. The fork lets an LLM play the game, [against you](vcmi.html) or against another LLM. XL map, Impossible difficulty, both models on medium. Astra was red with Stronghold, Opus was blue with Castle. The fights themselves were played by VCMI’s built-in battle AI, for both sides.
 
 ## Watch the game
 
@@ -19,21 +19,19 @@ Both models played at medium reasoning effort on an extra-large map, on Impossib
 <figcaption>The story in six minutes.</figcaption>
 </figure>
 
-Got a bit more than two hours? Here’s [the full game](https://www.youtube.com/watch?v=IZbdQDVsMyM).
+[The full game is here](https://www.youtube.com/watch?v=IZbdQDVsMyM), a bit over two hours.
 
 ## Why make AIs play Heroes?
 
-Winning at Heroes takes many of the skills we want from AI agents. You plan weeks ahead, choose between spending now and investing for later, and act on partial information against someone who wants to beat you.
+We believe that being good at Heroes 3 generalises to being good at long-horizon planning, investing, tactics and multiplayer game theory. That’s the whole idea behind [Heroes-Bench](./). We haven’t proved it. So far we’ve only measured [one narrow kind of transfer, in battles](transfer.html).
 
-Our bet with [Heroes-Bench](./) is that being good at this carries over to long-horizon work in general. It’s still a bet. The only transfer we’ve measured so far is [a narrow one, in battles](transfer.html).
+This game isn’t part of the benchmark scores. Both models have probably read a lot about Heroes III, so the benchmark runs on [our own engine with generated worlds](engine.html).
 
-Heroes III is a famous game, and both models have probably read a lot about it. That’s why the benchmark uses [its own engine and generates new worlds](engine.html), and why this game doesn’t count toward its scores. It’s still a good way to find out what’s worth measuring.
+## How does an LLM play?
 
-## How does a language model play?
+It’s not computer use and it’s not multimodal. We don’t send images of the map. It’s all a text representation of the game state, so any LLM can play, even the non-multimodal ones. Heroes-Bench works the same way.
 
-Everything is text. There are no screenshots and no mouse clicks, so even models that can’t see images can play. Heroes-Bench works the same way.
-
-Every morning the model gets a report with everything its player can see: resources, heroes, towns, what it can build or recruit, enemies in sight, and nearby places with their travel time. It also gets a map in ASCII. This is a trimmed piece of what Opus read on day 43, the morning of their first battle:
+At the start of each day the prompt has what a player would see: resources, heroes, towns, what can be built or recruited, enemies in sight, nearby places with travel times, and the map in ASCII. Here’s a bit of what Opus got on day 43, right before their first battle:
 
 ```
 Enemy heroes in sight:
@@ -51,30 +49,30 @@ Enemy heroes in sight:
  94|     ^G,^,,=====,$^^,
 ```
 
-`H` is Opus’s hero, `E` is the enemy, `=` is a road and blank space is unexplored. Enemy troops come as ranges, just as a human player sees them.
+`H` is Opus’s hero, `E` is the enemy, `=` is a road and blank space is unexplored. Enemy troops are ranges because that’s all a human gets to see too.
 
-The model answers with tool calls. Some act: `move`, `build`, `recruit`, `cast_adventure_spell`. Others only look: `get_map`, `find_path`, `inspect_tile` and `lookup`, for anything too far away or too detailed for the report. Each day allows 8 replies, 30 actions and 24 look-ups.
+The model replies with tool calls. Some do things: `move`, `build`, `recruit`, `cast_adventure_spell`. Others just look things up: `get_map`, `find_path`, `inspect_tile` and `lookup`. The limit is 8 replies, 30 actions and 24 look-ups per day.
 
-**Each day is also a brand-new conversation.** All that survives the night is a note of up to 800 characters that the model writes to itself. I’ll call it the diary.
+**Every day is a new conversation.** The model only remembers what it wrote in a note to itself, 800 characters max. I’ll call it the diary.
 
 <figure>
 <a href="blog-assets/duel-turn.webp"><img src="blog-assets/duel-turn.webp" width="1200" height="900" loading="lazy" alt="Adventure map on day 44. Adela, Opus’s main hero, rides toward a red town. The bar below shows the plan Opus wrote for the day."></a>
-<figcaption>The same game, drawn for humans. The bottom line is Opus’s own plan for day 44.</figcaption>
+<figcaption>Day 44, as we see it. The line at the bottom is Opus’s plan for the day.</figcaption>
 </figure>
 
 ## What I found in the logs
 
-### “Medium” isn’t a unit
+### “Medium” doesn’t mean the same for both
 
 <figure>
 <a href="blog-assets/duel-tokens.svg"><img src="blog-assets/duel-tokens.svg" width="900" height="400" loading="lazy" alt="Output tokens over the whole game. Astra 42,265 and Opus 375,671. Most of the Opus total does not appear in its replies."></a>
 </figure>
 
-With the same effort setting, Opus wrote almost nine times as many tokens. Its median reply took 941 tokens. Astra’s took 26.
+Both were set to medium, but Opus used almost nine times as many output tokens. The median reply was 941 tokens for Opus and 26 for Astra.
 
-We don’t get to see the raw reasoning of either model, but we can estimate its size by subtracting the text we can read. That leaves roughly 300,000 tokens for Opus and at most about 17,000 for Astra. Only 22 of Astra’s 756 replies came back with a reasoning item.
+The raw reasoning is hidden in both cases. If I subtract the text I can read, there are about 300,000 tokens left for Opus and 17,000 at most for Astra. Only 22 of Astra’s 756 replies came back with a reasoning item.
 
-So “medium” seems to mean something quite different to each provider. The cost gap was much smaller, because most of the bill is input. Astra’s API bill was $47, and Claude Code valued Opus’s usage at $62 (it ran on a subscription).
+In money the gap is small, because most of the cost is input: $47 for Astra, and $62 for Opus according to Claude Code (I ran it on my subscription).
 
 ### Astra bought land, Opus bought an army
 
@@ -82,9 +80,9 @@ So “medium” seems to mean something quite different to each provider. The co
 <a href="blog-assets/duel-army.svg"><img src="blog-assets/duel-army.svg" width="900" height="590" loading="lazy" alt="Towns and army strength by day. Astra reaches six towns against two, but Opus has the stronger army from day 24."></a>
 </figure>
 
-Through day 42, Astra’s daily income added up to 234,000 gold and Opus’s to 141,000. Yet Opus had the stronger army from day 24 on. Astra had put up 71 buildings by then. Opus had put up 35, most of them in one town.
+I only watched the replay afterward. On day 42, with Astra holding six towns to Opus’s two, I genuinely thought the game was even. Sometimes just being fast and capturing towns early gives you the upper hand. You can keep the other player from ever getting around to their longer-term plans.
 
-Opus also kept its army together. On the morning of day 43, 99% of its strength marched with one hero, Adela. Astra’s was split among six. The first to meet Adela was Dessa, with a quarter of Adela’s strength. Astra saw it coming:
+But Astra had spent on 71 buildings and Opus on 35. Astra had made 234,000 gold from daily income, Opus 141,000, and still Opus’s army had been the stronger one since day 24. Nearly all of it was with one hero, Adela. Astra’s was split among six. The first one to run into her was Dessa, with a quarter of her strength:
 
 > Adela blue 160k Castle 8/5/8/9 appeared 49,93 likely kills Dessa
 >
@@ -92,21 +90,23 @@ Opus also kept its army together. On the morning of day 43, 99% of its strength 
 
 She did.
 
-### Opus had a satellite
+### View Air
 
 <figure>
 <a href="blog-assets/duel-maps.svg"><img src="blog-assets/duel-maps.svg" width="900" height="640" loading="lazy" alt="What each model knew on day 43. Astra had explored more but had found no Opus town. Opus had the position of all six Astra towns."></a>
 </figure>
 
-On day 11, Adela found a scroll with View Air, a cheap spell that reveals distant things on the map. With expert Air Magic, it shows every town. Opus picked Air Magic each time Adela was offered it, and she became an expert on day 24. Two days later, Opus wrote this down:
+When I play, I’ll prioritize finding spells and artifacts that can win me the game, like Armageddon and Angel Wings. The tricky part is hanging on to my towns while I’m out looking for them.
+
+For Opus that spell was View Air. Adela found the scroll on day 11. With expert Air Magic it shows every town on the map, and Opus took Air Magic each of the three times Adela was offered it. She was an expert by day 24. From the diary two days later:
 
 > RED towns: 103,21; 39,26; 65,44.
 >
 > *Opus’s diary, day 26*
 
-Those were all of Astra’s towns, 17 days before the first battle. Opus went on to cast the spell 31 times.
+That’s all of Astra’s towns at that point, 17 days before the first battle.
 
-Meanwhile, Astra was looking for Opus on foot:
+Astra had no idea where Opus was:
 
 > No blue seen. *(day 24)*
 >
@@ -114,21 +114,23 @@ Meanwhile, Astra was looking for Opus on foot:
 >
 > explore SE find Blue Castle *(day 56)*
 
-As far as I can tell, it never found that castle. The coordinates of Opus’s home town don’t appear anywhere in Astra’s logs.
+The coordinates of Opus’s home town never show up in Astra’s logs.
 
-Some of this was luck. Astra had the spell too from day 24, but none of its heroes’ 31 level-ups offered Air Magic, and without it the spell only shows artifacts. Astra cast it once.
+I use View Air all the time too. What surprised me was how little Astra used it: once, against 31 casts by Opus. To be fair, casting it more wouldn’t have shown any towns. Without Air Magic you only see artifacts, and none of Astra’s 31 level-ups offered it.
 
-### The diary was the real memory
+What I’d try without Air Magic: use View Earth to look for an ore pit and a sawmill close together. That’s a clue there might be a town nearby. I’d also look for a building that reveals the map. And if I could capture a Conflux town, I could build a Magic University and teach a hero Air Magic there instead of waiting for a level-up. I haven’t checked if any of that was possible on this map.
 
-View Air only gives a glimpse, and the next morning’s report didn’t list the towns it had shown. Opus still knew where they were because it had written them down, and it copied them forward every day until the attack.
+### The diary
 
-Astra’s diary shows the opposite risk. On day 42 it noted Adela’s skills as 8/5/8/9 and repeated those numbers through day 63. By then she was at 13/10/11/10. Astra also left its diary untouched on 17 days, while Opus rewrote its own every day, sometimes with a lesson:
+The towns that View Air shows aren’t in the next day’s prompt. Opus knew where they were because it copied them in its diary every single day until it attacked.
+
+Astra’s diary had old data in it. On day 42 it wrote down Adela’s skills as 8/5/8/9, and it was still copying those numbers on day 63, when she was at 13/10/11/10. On 17 days it didn’t touch the diary at all. Opus rewrote it every day. This one is from the day it lost its starting hero:
 
 > Cuthbert died at 104,136: guard at 103,137, check guarded_by before scout moves.
 >
 > *Opus’s diary, day 20*
 
-### They used their turns differently
+### Tool calls
 
 <table aria-label="How each model used its turns">
 <thead><tr><th scope="col">Over 66 days</th><th scope="col">Astra</th><th scope="col">Opus</th></tr></thead>
@@ -142,39 +144,35 @@ Astra’s diary shows the opposite risk. On day 42 it noted Adela’s skills as 
 </tbody>
 </table>
 
-Astra tended to make one move, look at the result and make the next, which burns through the daily replies. It noticed, and left itself a reminder:
+Astra often made one move, looked at the result, made another one, and ran out of replies. It knew:
 
 > Prioritize moving heroes early in 8 replies/day, batch calls!
 >
 > *Astra’s diary, day 25*
 
-It improved from 1.1 calls per reply to about 2, still far from Opus. The setup may explain part of this. Astra used OpenAI’s native tool calls, while Opus ran through Claude Code and returned its calls as one JSON list.
+After that it went from 1.1 calls per reply to about 2. Part of this could be our setup: Astra uses OpenAI’s native tool calls, and Opus went through Claude Code, which returns all the calls in one JSON list.
 
-### One big battle and one trap
+### The bait
 
-The biggest battle came on day 55, when Astra’s Jabarkas tried to slip past Adela to retake lost towns. It cost Astra more than half of its total army.
+On day 55 Astra’s Jabarkas tried to get past Adela to take back lost towns. That didn’t work, and Astra lost more than half of its total army.
 
 <figure>
 <a href="blog-assets/duel-battle.webp"><img src="blog-assets/duel-battle.webp" width="1200" height="641" loading="lazy" alt="The battle of day 55 between Adela, on the left, and Jabarkas, on the right."></a>
 <figcaption>Day 55. Adela’s army is worth 211,000 and Jabarkas’s 124,000.</figcaption>
 </figure>
 
-Three days later, Opus took a town and left it empty on purpose:
+This is the moment that surprised me most. Three days later Opus took another town and left it empty:
 
 > left empty as BAIT: red hero Aine (~32k) sits in a SANCTUARY 41,21 (can't be attacked there); if she leaves or takes Coldsoul, Adela kills her.
 >
 > *Opus’s diary, day 58*
 
-It half worked. Aine took the town the next day, but went straight back to the sanctuary, where Adela couldn’t attack her.
+I was surprised Opus tried to bait Astra by leaving a town empty, that’s something a human player would do. Adela never caught her though. Aine took the town the next day and went straight back to the sanctuary, where Adela couldn’t attack her.
 
 ## So, is Opus better?
 
-One game can’t tell us. The models had different towns, starting heroes and starting bonuses, and we didn’t swap sides. In our [Arena pilot](arena-pilot.html), on a different engine, Astra won eight of nine games against the older Opus 5.5 and Gemini 4 Neon.
-
-What I take from it is a list of things to measure: how much a model scouts, whether it keeps its notes fresh, and how much it really thinks at a given setting. Settling who’s better will take many more games, with the sides swapped.
-
-If you’d like to dig further:
+I don’t know, it’s one game. They had different towns, heroes and starting bonuses, and we didn’t swap sides. In our [Arena pilot](arena-pilot.html), on our own engine, Astra won eight of nine games against Opus 5.5 and Gemini 4 Neon.
 
 - [Play against a model yourself](vcmi.html), or browse [the fork’s code](https://github.com/ericmarcos/vcmi-ai) and [the exact instructions the models get](https://github.com/ericmarcos/vcmi-ai/tree/develop/config/ai/prompts).
 - Read [the benchmark’s methods and results](https://github.com/ericmarcos/heroes-bench).
-- Watch [me play against Astra on high](https://www.youtube.com/watch?v=-ZnIK2TAtWg). It went better for the human.
+- Watch [my game against Astra on high](https://www.youtube.com/watch?v=-ZnIK2TAtWg).
