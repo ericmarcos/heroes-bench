@@ -55,3 +55,13 @@
 !/site/blog-assets/duel-turn.webp
 !/site/blog-assets/share-heroes-bench.jpg
 !/site/blog-assets/share-opus-vs-astra.jpg
+!/site/vcmi-ai/
+!/site/vcmi-ai/index.html
+!/site/vcmi-ai/docs.html
+!/site/vcmi-ai/page.html
+!/site/vcmi-ai/guide.css
+!/site/vcmi-ai/guide.js
+!/site/vcmi-ai/options.json
+!/site/vcmi-ai/sync.py
+!/site/vcmi_ai.py
+!/site/test-vcmi.mjs

@@ -1,0 +1,208 @@
+{
+  "commit": "07dae884c274c9b4101d5250bf70ca4066d039e3",
+  "settings": [
+    {
+      "env": "VCMI_AI_ROUTER_URL",
+      "flag": "ai-router-url",
+      "indirect": "",
+      "key": "routerUrl",
+      "secret": false,
+      "default": "",
+      "help": "LiteLLM proxy base URL"
+    },
+    {
+      "env": "VCMI_AI_ROUTER_KEY",
+      "flag": "ai-router-key",
+      "indirect": "ai-router-key-env",
+      "key": "",
+      "secret": true,
+      "default": "",
+      "help": "router API key"
+    },
+    {
+      "env": "ANTHROPIC_API_KEY",
+      "flag": "",
+      "indirect": "anthropic-key-env",
+      "key": "",
+      "secret": true,
+      "default": "",
+      "help": "Anthropic key for Claude chat models without a proxy"
+    },
+    {
+      "env": "OPENAI_API_KEY",
+      "flag": "",
+      "indirect": "openai-key-env",
+      "key": "",
+      "secret": true,
+      "default": "",
+      "help": "OpenAI key for chat models and the Decisions API without a proxy"
+    },
+    {
+      "env": "OPENROUTER_API_KEY",
+      "flag": "",
+      "indirect": "openrouter-key-env",
+      "key": "",
+      "secret": true,
+      "default": "",
+      "help": "OpenRouter key for chat models and Jev without a proxy"
+    },
+    {
+      "env": "VCMI_AI_BATTLES",
+      "flag": "ai-battles",
+      "indirect": "",
+      "key": "battles",
+      "secret": false,
+      "default": "",
+      "help": "auto (BattleAI) or model; empty: chat auto, decision model"
+    },
+    {
+      "env": "VCMI_AI_DIALOGS",
+      "flag": "ai-dialogs",
+      "indirect": "",
+      "key": "dialogs",
+      "secret": false,
+      "default": "model",
+      "help": "model, or default (rule-based answers)"
+    },
+    {
+      "env": "VCMI_AI_MAX_COST_USD",
+      "flag": "ai-max-cost-usd",
+      "indirect": "",
+      "key": "maxCostUsd",
+      "secret": false,
+      "default": "20",
+      "help": "spend cap per game, all model players"
+    },
+    {
+      "env": "VCMI_AI_MAX_TURN_COST_USD",
+      "flag": "ai-max-turn-cost-usd",
+      "indirect": "",
+      "key": "maxTurnCostUsd",
+      "secret": false,
+      "default": "0",
+      "help": "spend cap per model turn, 0 = none"
+    },
+    {
+      "env": "VCMI_AI_MAX_SUBSCRIPTION_CALLS",
+      "flag": "ai-max-subscription-calls",
+      "indirect": "",
+      "key": "maxSubscriptionCalls",
+      "secret": false,
+      "default": "200",
+      "help": "calls per game for players on a subscription CLI, all together; 0 = none"
+    },
+    {
+      "env": "VCMI_AI_CALL_TIMEOUT_S",
+      "flag": "ai-call-timeout",
+      "indirect": "",
+      "key": "callTimeoutS",
+      "secret": false,
+      "default": "60",
+      "help": "seconds per model call (one retry)"
+    },
+    {
+      "env": "VCMI_AI_TURN_TIMEOUT_S",
+      "flag": "ai-turn-timeout",
+      "indirect": "",
+      "key": "turnTimeoutS",
+      "secret": false,
+      "default": "300",
+      "help": "seconds per model turn"
+    },
+    {
+      "env": "VCMI_AI_REASONING_EFFORT",
+      "flag": "ai-reasoning-effort",
+      "indirect": "",
+      "key": "reasoningEffort",
+      "secret": false,
+      "default": "low",
+      "help": "thinking effort for every model player: low, medium, high, xhigh, max, or default (each model's own)"
+    },
+    {
+      "env": "VCMI_AI_CREDIT_RETRY_S",
+      "flag": "ai-credit-retry",
+      "indirect": "",
+      "key": "creditRetryS",
+      "secret": false,
+      "default": "900",
+      "help": "seconds between calls while a player waits for credits or its usage window"
+    },
+    {
+      "env": "VCMI_AI_TRANSCRIPTS_DIR",
+      "flag": "ai-transcripts-dir",
+      "indirect": "",
+      "key": "transcriptsDir",
+      "secret": false,
+      "default": "",
+      "help": "where transcripts go; empty = log folder"
+    },
+    {
+      "env": "VCMI_AI_CLAUDE_CLI",
+      "flag": "",
+      "indirect": "",
+      "key": "",
+      "secret": false,
+      "default": "",
+      "help": "Claude Code executable, if not on PATH or in its usual install folders"
+    },
+    {
+      "env": "VCMI_AI_CODEX_CLI",
+      "flag": "",
+      "indirect": "",
+      "key": "",
+      "secret": false,
+      "default": "",
+      "help": "Codex executable, if not on PATH or in its usual install folders"
+    },
+    {
+      "env": "VCMI_AI_ANTHROPIC_BASE_URL",
+      "flag": "",
+      "indirect": "",
+      "key": "",
+      "secret": false,
+      "default": "https://api.anthropic.com",
+      "help": "Anthropic API root for direct chat calls (tests point it at the mock)"
+    },
+    {
+      "env": "VCMI_AI_OPENAI_BASE_URL",
+      "flag": "",
+      "indirect": "",
+      "key": "",
+      "secret": false,
+      "default": "https://api.openai.com",
+      "help": "OpenAI API root for direct decision calls (tests point it at the mock)"
+    },
+    {
+      "env": "VCMI_AI_OPENROUTER_BASE_URL",
+      "flag": "",
+      "indirect": "",
+      "key": "",
+      "secret": false,
+      "default": "https://openrouter.ai/api",
+      "help": "OpenRouter API root for direct Jev calls"
+    }
+  ],
+  "flags": {
+    "opponent": "who plays a computer player, <color>=<id>; repeatable. Ids: builtin:Nullkiller2, external:<port>, a model id from --ai-check, e.g. litellm:anthropic/claude-opus-5-5, or composite:<chat model id>+<decision model id> (the decision model fights the battles)",
+    "max-days": "end the game with no winner after this many days (VCMI_MAX_DAYS)",
+    "results": "write the game results as JSON to this file when the game ends (VCMI_RESULTS_FILE)",
+    "save-at-day": "save the game when this day starts (VCMI_SAVE_AT_DAY), to Saves/ai-test or --save-name; load it with --testsave",
+    "game-seed": "random seed of a new game (VCMI_GAME_SEED), e.g. for the same start in evaluation batches; 0 = random",
+    "save-name": "save name for --save-at-day, e.g. Saves/my-test (VCMI_SAVE_NAME)",
+    "lobby-map": "open the new-game lobby with this map selected and the options tab shown, e.g. Maps/bench/l4p_seed2 (for checking the lobby)",
+    "ai-check": "print the AI settings and where each comes from, check the router, list its models and exit",
+    "ai-env-file": "env file with KEY=VALUE lines (env VCMI_AI_ENV_FILE; default ai.env in the user config folder)",
+    "battle": "run one battle from a battle-only setup JSON file and exit when headless",
+    "battle-seed": "random seed for a --battle run (0 = random)",
+    "headless": "runs without GUI, implies --onlyAI",
+    "onlyAI": "allow one to run without human player, all players will be default AI",
+    "testmap": "",
+    "testsave": "",
+    "spectate": "enable spectator interface for AI-only games",
+    "spectate-ignore-hero": "wont follow heroes on adventure map",
+    "spectate-hero-speed": "hero movement speed on adventure map",
+    "spectate-battle-speed": "battle animation speed for spectator",
+    "spectate-skip-battle": "skip battles in spectator view",
+    "spectate-skip-battle-result": "skip battle result window"
+  }
+}

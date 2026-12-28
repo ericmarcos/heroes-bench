@@ -8,6 +8,7 @@ from pathlib import Path
 from string import Template
 from md import parse_post, render_markdown
 from panorama import png
+from vcmi_ai import build_vcmi
 
 
 here = Path(__file__).resolve().parent
@@ -165,3 +166,5 @@ end = rider.index('</style>', start) + len('</style>')
 (out/'traveler-loop.svg').write_text(rider)
 for file in ['style.css','tower.svg']:
     shutil.copyfile(here/file,out/file)
+
+build_vcmi(here, out)

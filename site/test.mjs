@@ -1,3 +1,4 @@
+import { testVcmi } from './test-vcmi.mjs'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
@@ -8,7 +9,7 @@ import { once } from 'node:events'
 const folder = 'dist'
 const posts = ['opus-vs-astra.html','transfer.html','open-weights.html','arena-pilot.html','evaluation.html','engine.html','vcmi.html','foundations.html']
 const assets = ['arena-finishes.svg','arena-leaderboard.svg','arena-limits.svg','arena-spend.svg','arena-towns.svg','duel-army.svg','duel-battle.webp','duel-maps.svg','duel-tokens.svg','duel-turn.webp','open-actions.svg','open-finishes.svg','open-leaderboard.svg','open-mines.svg','share-heroes-bench.jpg','share-opus-vs-astra.jpg','transfer-gains.svg','vcmi-battle.png','vcmi-opponents.png']
-const files = [...posts,'blog-assets','blog.html','index.html','style.css','tower.svg','traveler-loop.svg','traveler.svg','valley-loop.png','valley.png']
+const files = [...posts,'vcmi-ai','blog-assets','blog.html','index.html','style.css','tower.svg','traveler-loop.svg','traveler.svg','valley-loop.png','valley.png']
 assert.deepEqual(readdirSync(folder).sort(), files.sort())
 assert.deepEqual(readdirSync(folder+'/blog-assets').sort(), assets)
 for (const file of [...posts,'blog.html','index.html']) {
@@ -184,6 +185,7 @@ try {
     console.log(width, [...requests].join(' '))
     await page.close()
   }
+  await testVcmi(browser,origin)
   const staticPage = await browser.newPage({javaScriptEnabled:false,viewport:{width:375,height:800}})
   await staticPage.goto(origin)
   assert(await staticPage.locator('.frontier').isVisible())

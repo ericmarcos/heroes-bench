@@ -1,0 +1,81 @@
+<div class="hero">
+<div class="wrap feature">
+<div>
+<p class="label">VCMI AI</p>
+<h1>Play Heroes III against ChatGPT and Claude</h1>
+<p>Choose a model for each computer player. Take on one rival, mix models with classic AI opponents, or watch them play each other.</p>
+<div class="actions"><a class="button" href="#download">Get VCMI AI <span aria-hidden="true">↓</span></a><a class="watch" href="#watch"><span aria-hidden="true">▷</span> $watch</a></div>
+</div>
+<figure><a href="/blog-assets/duel-turn.webp"><img src="/blog-assets/duel-turn.webp" alt="Heroes III adventure map during a model turn. Open the full screenshot."></a></figure>
+</div>
+</div>
+<section class="wrap split" id="download">
+<div><p class="label">Before you play</p><h2>Download VCMI AI</h2>
+<p>You’ll need your own copy of <strong>Heroes III Complete</strong> or <strong>The Shadow of Death</strong>. The HD Edition won’t work.</p></div>
+<div class="downloads">
+<p id="status" role="status">Check GitHub for available downloads.</p>
+<div id="packages"></div>
+<p class="small"><a href="https://github.com/ericmarcos/vcmi-ai/releases">All releases ↗</a> · <a href="/vcmi-ai/docs/#builds">Build from source</a></p>
+</div>
+</section>
+<div class="paper" id="install">
+<div class="wrap split">
+<div class="stick"><p class="label">Quick start</p><h2>Your first game</h2>
+<p>Start with a small map and one opponent. You can use a ChatGPT or Claude plan that includes access to its command-line app.</p>
+<a href="/vcmi-ai/docs/">Explore all settings →</a></div>
+<div class="steps">
+<section>
+<h3>Install the game engine</h3>
+<p>Already play VCMI? Back up your saves first. Both versions can share settings and saves even in different folders. For a completely separate setup, use a different user account on your computer.</p>
+<details open><summary>Mac</summary>
+<p>Open the Apple menu and choose <strong>About This Mac</strong>. An Apple M-series chip means Apple silicon. An Intel processor means Intel.</p>
+<p>Open the matching DMG. Make a folder called <strong>Heroes AI</strong> in your home folder and drag the VCMI app into it. Eject the disk image, then open the copied app.</p>
+<p>If macOS blocks the app, check the release notes and <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> before proceeding. Only open a build you trust.</p></details>
+<details><summary>Windows</summary><p>Download the x64 ZIP. Right-click it, choose <strong>Extract All</strong> and select a new folder. Open that folder and run <code>VCMI_launcher.exe</code>. Keep the rest of the files together.</p></details>
+<details><summary>Linux</summary><p>Use the x64 AppImage for Intel or AMD, or arm64 for ARM computers. In the file’s properties, allow execution as a program and open the AppImage.</p></details>
+</section>
+<section>
+<h3>Bring your Heroes III files</h3>
+<p>In the launcher, choose your language and click <strong>Next</strong>. Continue past the welcome screen to <strong>Import Heroes III game data</strong>. If VCMI already found your files, skip ahead to sign-in. Otherwise choose one of these routes.</p>
+<ul><li><strong>Already installed?</strong> Under <strong>Existing game installation</strong>, click <strong>Select game folder</strong>. Choose the folder containing <code>Data</code>, <code>Maps</code> and <code>Mp3</code>.</li>
+<li><strong>Own it on GOG?</strong> Download the offline Windows backup installer from your library, even on a Mac. Keep the <code>.exe</code> and all <code>.bin</code> parts together. Under <strong>GOG offline installer</strong>, click <strong>Select installer files</strong> and select the files when prompted. The Galaxy installer won’t work.</li></ul>
+<p>On <strong>Choose recommended mods</strong>, deselect optional downloads for a basic setup. Click <strong>Next</strong>, then <strong>Finish</strong>. Once the launcher says <strong>Ready to play</strong>, quit it.</p>
+</section>
+<section id="signin">
+<h3>Connect one subscription</h3>
+<p>Choose one provider below. The game uses a small app on your computer to contact the model. Signing into a website alone won’t connect it.</p>
+<details open><summary>ChatGPT with Codex</summary>
+<p>On Mac or Linux, open Terminal and run this command from <a href="https://developers.openai.com/codex/cli/">OpenAI’s Codex guide</a>. On Windows, use the Windows instructions in that guide.</p>
+<pre><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></pre>
+<p>Open a new Terminal or PowerShell window and run</p>
+<pre><code>codex login</code></pre>
+<p>Choose <strong>Sign in with ChatGPT</strong> and finish in the browser with the account that includes Codex.</p></details>
+<details><summary>Claude with Claude Code</summary>
+<p>On Mac or Linux, run the installer from <a href="https://code.claude.com/docs/en/quickstart">Anthropic’s Claude Code guide</a> in Terminal.</p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p>On Windows, run this in PowerShell.</p>
+<pre><code>winget install Anthropic.ClaudeCode</code></pre>
+<p>Open a new Terminal or PowerShell window and run</p>
+<pre><code>claude</code></pre>
+<p>Choose your Claude subscription and complete the browser sign-in. You can close the terminal when you’re signed in.</p></details>
+<p>Only sign in through the provider. You never need to paste a password or token into this site. Prefer pay-as-you-go access? See <a href="/vcmi-ai/docs/#providers">API setup</a>.</p>
+</section>
+<section>
+<h3>Choose your opponent</h3>
+<p>Reopen VCMI. Choose <strong>Play → New Game → Single Scenario</strong>. Select a small two-player map and open <strong>Show Advanced Options</strong>.</p>
+<p>Keep Red for yourself. Click the AI name above <strong>CPU</strong> in Blue’s row, usually <strong>Nullkiller2</strong>. Under <strong>Your subscription</strong>, pick a Codex or Claude Code model. Read the usage notice and choose <strong>Yes</strong> if you agree.</p>
+<p>Leave battle settings alone for your first match. On bigger maps, repeat for each computer player. <a href="/vcmi-ai/docs/#trouble">No models showing?</a></p>
+</section>
+<section>
+<h3>Hand over the turn</h3>
+<p>Start the game, move your hero and click the hourglass. Your opponent’s plans stay private while you’re playing. You’ll see its moves when they’re in sight. To see chat models announce their plans in chat, try an <a href="/vcmi-ai/docs/#spectator">AI-only spectator game</a>.</p>
+<p>Model turns can take minutes and use several requests. Players on your subscription share a default allowance of 200 calls per game. Your provider’s own limits also apply. <a href="/vcmi-ai/docs/#limits">How limits work →</a></p>
+</section>
+</div>
+</div>
+</div>
+<section class="wrap split" id="watch">
+<div><p class="label">Watch on YouTube</p><h2>$video_title</h2><p>$video_text</p></div>
+<a class="video" href="https://www.youtube.com/watch?v=$video_id" data-video="$video_id">
+<img loading="lazy" src="/blog-assets/duel-battle.webp" alt=""><span>▶ &nbsp; $watch</span></a>
+</section>

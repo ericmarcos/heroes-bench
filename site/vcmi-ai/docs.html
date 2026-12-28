@@ -1,0 +1,130 @@
+<div class="hero mast"><div class="wrap">
+<p class="label">VCMI AI</p>
+<h1>Player guide &amp; reference</h1>
+<p>New here? <a href="/vcmi-ai/#install">Install VCMI AI and connect your account →</a></p>
+</div></div>
+<div class="wrap manual">
+<nav class="stick" aria-label="On this page">
+<p class="label">On this page</p>
+<a href="#lobby">Opponent picker</a>
+<a href="#limits">Usage &amp; costs</a>
+<a href="#battle">Battle Lab</a>
+<a href="#providers">Providers &amp; settings</a>
+<a href="#cli">Command line</a>
+<a href="#options">Option lookup</a>
+<a href="#trouble">Troubleshooting</a>
+<a href="#builds">Source &amp; builds</a>
+</nav>
+<article>
+<p class="small">Reference for <a href="https://github.com/ericmarcos/vcmi-ai/tree/@COMMIT@">vcmi-ai @SHORT@</a>. Other builds can have different options. Run <code>--help</code> on your client to compare.</p>
+<section id="lobby">
+<h2>Opponent picker</h2>
+<p>Choose <strong>New Game → Single Scenario</strong>, select a map and click <strong>Show Advanced Options</strong>. Leave one human slot for yourself. Click the name above <strong>CPU</strong> in a computer row to open the picker. Each color can have a different controller.</p>
+<figure><a href="/blog-assets/vcmi-opponents.png"><img src="/blog-assets/vcmi-opponents.png" alt="The opponent picker for Tan in the scenario lobby. Open the full screenshot."></a><figcaption>The choices depend on your sign-ins, keys and router. Type in the search box to narrow the list. Right-click a row to inspect it.</figcaption></figure>
+<h3>Who should play Blue?</h3>
+<ul>
+<li><strong>Built-in AI.</strong> Leave Nullkiller2 in place for a fast local opponent. No sign-in or model calls. This also works for extra colors while you try one model.</li>
+<li><strong>Your subscription.</strong> Pick a Claude Code or Codex entry after <a href="/vcmi-ai/#signin">signing in</a>. Accept the first-use notice if you agree. The host’s computer runs the model calls. The model plans adventure turns and can respond to dialogs. When a human plays, the model keeps its plans private. BattleAI handles combat.</li>
+<li><strong>Chat model.</strong> With an API or router, pick a tool-capable model to move heroes, build, recruit and manage troops. BattleAI plays battles by default. Requesting a model action for every stack can slow combat considerably.</li>
+<li><strong>Decision model.</strong> The model selects from legal choices, including individual combat moves. Examples include OpenAI Decisions and Jev via OpenRouter. A low-confidence choice can fall back to scripted play.</li>
+<li><strong>Chat model + decision-model battles.</strong> Choose a chat model, reopen that color’s picker and select a compatible battle model. The first handles the map and dialogs, the second handles combat. Check the costs for both.</li>
+<li><strong>External bot.</strong> Enable the optional local socket controller under <a href="#providers">settings</a> if you run your own bot.</li>
+</ul>
+<p>Use <strong>Refresh the model list</strong> after connecting a provider. If a grey entry is cut off, right-click it for the full sign-in instructions. Repeat for other colors and start the scenario. The host’s model players share usage limits.</p>
+</section>
+<section id="limits">
+<h2>Usage &amp; costs</h2>
+<p>Start with one subscription player, default battles and low reasoning effort. One turn can involve several requests. A longer reasoning setting can increase both latency and usage.</p>
+<h3>Two separate counters</h3>
+<p><strong>Subscriptions</strong> share 200 calls per game by default. Changing <code>maxSubscriptionCalls</code> to zero removes this local limit. Your plan’s usage window still applies, including your own use outside the game.</p>
+<p><strong>API players</strong> share a $20 per-game budget by default. For a small trial, set <code>maxCostUsd</code> to 1 and <code>maxTurnCostUsd</code> to 0.25. A zero per-turn cap disables that extra limit. These are estimates based on available pricing. Set spending controls at the provider too.</p>
+<p>The host can toggle <strong>Show AI Spend</strong> in adventure options. Hiding the indicator leaves the caps in place. Watch local chat for warnings. Spending carries over when loading a save.</p>
+<h3>If a player stops moving</h3>
+<p>At the local game cap, affected players switch to scripted play. A provider quota or credit interruption can instead pause play, save progress and retry every 900 seconds by default. Temporary rate limits can cause a fallback. Check your account and the game log before raising limits.</p>
+<p>The normal timeout is 60 seconds per call, 120 for Codex and 300 for a whole turn. A turn may finish sooner. Use <code>--ai-dialogs default</code> to let rules handle dialogs, or <code>--ai-battles auto</code> for BattleAI.</p>
+</section>
+<section id="battle">
+<h2>Battle Lab</h2>
+<p>From Single Scenario, select <strong>Battle Mode</strong> to try a fight without playing through a whole map.</p>
+<ol>
+<li><strong>Controller.</strong> Keep at least one Human in the interactive lobby. With one local player, set the other side to BattleAI or an available API model. Subscription choices are disabled here because each unit turn would need a separate CLI call.</li>
+<li><strong>Quick setup.</strong> Try Random, Fair match or Mirror. Use Lock to preserve a side while rerolling. Swap sides exchanges the positions. Pick a faction, hero preset and army preset or edit the stacks directly.</li>
+<li><strong>Details.</strong> Set the hero, level and primary stats, roll a level progression, or customize secondary skills, spells, artifacts, morale, luck and war machines. Check the army’s AI value as a rough strength estimate.</li>
+<li><strong>Battlefield.</strong> Choose terrain, battlefield and obstacles (random, none or fixed seed). The obstacle seed controls placement. The battle seed controls battle randomness. For a siege choose the defender, garrison and fortification level from None through Castle.</li>
+<li><strong>Files.</strong> Save setup before starting to reuse the encounter. Load setup restores a saved configuration. Check the projected cost and cap before starting a model fight.</li>
+</ol>
+<figure><a href="/blog-assets/vcmi-battle.png"><img loading="lazy" src="/blog-assets/vcmi-battle.png" alt="Battle Lab results with the two armies and follow-up controls. Open the full screenshot."></a><figcaption>Review losses, rounds, model calls and timings after the battle.</figcaption></figure>
+<p><strong>AI Notes</strong> shows completed model actions and available confidence information. Use <strong>Repeat</strong> for the same setup, <strong>New seed</strong> for different rolls, <strong>Swap sides</strong> to test the reverse matchup, <strong>Edit setup</strong> to change the encounter or <strong>Exit</strong> to leave. A fixed seed does not guarantee identical remote model replies.</p>
+</section>
+<section id="providers">
+<h2>Providers &amp; settings</h2>
+<p>For subscription play, follow the <a href="/vcmi-ai/#signin">Codex or Claude Code setup</a>. You can skip the key file. The game uses the signed-in desktop CLI with its local tools disabled. Model providers receive game information to make decisions.</p>
+<h3>API keys and LiteLLM</h3>
+<p>Run <a href="#cli"><code>--ai-check</code></a> and find the <strong>Env file</strong> line. Create that plain-text <code>ai.env</code> file if necessary. On Mac the usual location is <code>~/Library/Application Support/vcmi/config/ai.env</code>. Use only the lines you need from the <a href="https://github.com/ericmarcos/vcmi-ai/blob/@COMMIT@/AI/.env.example">template</a>. Replace placeholders locally.</p>
+<pre><code>OPENAI_API_KEY=replace_with_your_key
+VCMI_AI_MAX_COST_USD=1
+VCMI_AI_MAX_TURN_COST_USD=0.25</code></pre>
+<p>Use <code>ANTHROPIC_API_KEY</code> for direct Claude access or <code>OPENROUTER_API_KEY</code> for OpenRouter. A LiteLLM proxy takes <code>VCMI_AI_ROUTER_URL</code> and <code>VCMI_AI_ROUTER_KEY</code>. Only use trusted endpoints. API billing is separate from subscriptions.</p>
+<p>Keep the file private. Avoid putting keys in commands, screenshots, public repositories or shared logs. An option ending in <code>-key-env</code> takes the <em>name</em> of a variable holding a key. Restart the client after editing the file.</p>
+<h3>Which setting wins?</h3>
+<p>First match wins in this order. Command-line flag → environment variable → env file → <code>settings.json</code> → built-in default. Invalid values can produce a warning and revert to defaults. Use <code>--ai-env-file</code> to select a different file.</p>
+<p>With the game closed, back up <code>settings.json</code>. Edit the existing <code>modelOpponents</code> object inside <code>ai</code>. The <a href="#options">lookup</a> lists the available JSON keys next to the corresponding flags. These additional settings control the interface.</p>
+<ul>
+<li><code>showCostIndicator</code> defaults to true. Use Show AI Spend to change it.</li>
+<li><code>showExternalBots</code> defaults to false. Enable it for the <a href="https://github.com/ericmarcos/vcmi-ai/blob/@COMMIT@/AI/python/README.md">Python bridge</a>. <code>externalBotPort</code> defaults to 7777.</li>
+<li><code>envFile</code> points to an alternative configuration file. Leave it empty for the standard path.</li>
+<li>The game maintains <code>subscriptionNoticeAccepted</code> and <code>lastOpponents</code> for the notice and previous selections.</li>
+</ul>
+</section>
+<section id="cli">
+<h2>Command line</h2>
+<p>Run the game client, separate from the launcher. On a Mac with the folder used in the <a href="/vcmi-ai/#install">installation guide</a>, open Terminal and run</p>
+<pre><code>"$HOME/Heroes AI/VCMI.app/Contents/MacOS/vcmiclient" --ai-check</code></pre>
+<p>On Windows, open PowerShell in the extracted folder.</p>
+<pre><code>.\VCMI_client.exe --ai-check</code></pre>
+<p>On Linux with a client installed on your PATH, run <code>vcmiclient --ai-check</code>. In the examples below replace <code>vcmiclient</code> with your client path. Read the availability information before using an ID. The check lists provider status and settings but doesn’t play a turn.</p>
+<h3>Opponent IDs</h3>
+<p>Use <code>--opponent color=id</code> once per computer slot. Choose colors on your map and copy model IDs exactly from the check. For example, with a matching Claude subscription model and two computer players, run</p>
+<pre><code>vcmiclient --opponent blue=cli-claude:haiku --opponent tan=builtin:Nullkiller2</code></pre>
+<ul>
+<li>Subscriptions use <code>cli-codex:</code> or <code>cli-claude:</code> followed by the available model.</li>
+<li>Chat prefixes are <code>openai:</code>, <code>anthropic:</code>, <code>openrouter:</code> and <code>litellm:</code>.</li>
+<li>Decision prefixes are <code>openai-decisions:</code>, <code>openrouter-decisions:</code> and <code>litellm-decisions:</code>.</li>
+<li>Combine full IDs with <code>composite:&lt;chat ID&gt;+&lt;decision ID&gt;</code>. Local alternatives include <code>builtin:Nullkiller2</code> and <code>external:7777</code>.</li>
+</ul>
+<h3>Repeat a test</h3>
+<p>Use an installed map resource and a writable output path. This short AI-only game uses the same starting seed and stops after three days if no one has won. Add an opponent flag to test a specific controller.</p>
+<pre><code>vcmiclient --headless --testmap "Maps/Barbarian Breakout" --game-seed 42 --max-days 3 --results game.json</code></pre>
+<p>For a single battle, supply your saved setup JSON with AI controllers for unattended play. Check the model budget before repeating the command.</p>
+<pre><code>vcmiclient --headless --battle setup.json --battle-seed 42 --results battle.json</code></pre>
+<h3 id="spectator">Watch an AI-only game</h3>
+<p>When no human is playing, chat models can post a short plan in game chat. Use <code>--onlyAI --spectate</code> instead of <code>--headless</code>. Assign a chat model from <code>--ai-check</code> to at least one color. This example uses a Claude Code subscription and counts against its limits.</p>
+<pre><code>vcmiclient --onlyAI --spectate --testmap "Maps/Barbarian Breakout" --opponent red=cli-claude:haiku --max-days 2</code></pre>
+<p>For live provider tests only, <code>VCMI_AI_TEST_CHAT_MODEL</code> selects one chat ID and <code>VCMI_AI_TEST_DECISION_MODELS</code> accepts comma-separated decision IDs. Live tests can incur charges. Treat transcripts and results as private. They can contain game details and model messages.</p>
+</section>
+<section id="options">
+<h2>Option lookup</h2>
+<p>Flags, environment variables, JSON paths and defaults from the client. Pass a value after each setting flag. A flag followed by <code>NAME</code> reads a secret from that variable. Timeouts use seconds and cost limits use US dollars.</p>
+<div class="search" hidden><label for="filter">Find an option</label><input id="filter" type="search" placeholder="Try battles or timeout"><span id="count" role="status"></span></div>
+<dl>@OPTIONS@</dl>
+</section>
+<section id="trouble">
+<h2>Troubleshooting</h2>
+<details open><summary>I can’t find my subscription</summary>
+<p>Check that you opened the fork and are in a normal scenario. Run <code>codex login</code> or <code>claude</code> in a fresh terminal as the same computer user. Restart VCMI and refresh the picker. “No AI router configured” is fine for subscription play.</p>
+<p>This revision checks for Codex 0.173.0 or later in the 0.x series, or Claude Code 2.1.309 or later in the 2.x series. It also checks required safety options. Use <code>--ai-check</code> for the exact reason a CLI is unavailable. Set <code>VCMI_AI_CODEX_CLI</code> or <code>VCMI_AI_CLAUDE_CLI</code> to the executable path if detection fails.</p></details>
+<details><summary>The launcher can’t find Heroes III</summary><p>Choose the original game directory, one level above Data. For GOG, check that the offline installer and its matching data parts are together. The HD Edition uses different files.</p></details>
+<details><summary>My model is greyed out</summary><p>Right-click the entry to inspect the reason. Check your account, model access and tool support. Subscription models are disabled in Battle Lab. If Codex lists only “default”, open the signed-in Codex CLI once to let it fetch its model list, then refresh the picker. For API routes, confirm the listed env file loaded and check provider errors without sharing your keys.</p></details>
+<details><summary>How do I update?</summary><p>Back up your user data, quit the game, download a newer fork build and extract it to a fresh folder. Check the release notes for save compatibility. Keep the old copy until your game works.</p></details>
+</section>
+<section id="builds">
+<h2>Source &amp; builds</h2>
+<p>Use the <a href="/vcmi-ai/#download">download list</a> or check <a href="https://github.com/ericmarcos/vcmi-ai/releases">GitHub Releases</a>. A preview is a test build. Compare the package’s SHA-256 checksum with the matching release’s <code>SHA256SUMS</code> file.</p>
+<p>For developers, clone the fork with its submodules and follow the build guide for <a href="https://github.com/ericmarcos/vcmi-ai/blob/@COMMIT@/docs/developers/Building_macOS.md">macOS</a>, <a href="https://github.com/ericmarcos/vcmi-ai/blob/@COMMIT@/docs/developers/Building_Windows.md">Windows</a> or <a href="https://github.com/ericmarcos/vcmi-ai/blob/@COMMIT@/docs/developers/Building_Linux.md">Linux</a>. Use this checkout in place of upstream. Keep libcurl and the model AI enabled.</p>
+<pre><code>git clone --recurse-submodules https://github.com/ericmarcos/vcmi-ai.git
+cd vcmi-ai
+git checkout @COMMIT@
+git submodule update --init --recursive</code></pre>
+</section>
+</article>
+</div>
